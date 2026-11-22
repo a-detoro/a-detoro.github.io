@@ -1,0 +1,22 @@
+# =============================================================================
+#  DOCENCIA
+# =============================================================================
+#  Se ordena sola por curso académico (más reciente primero). Mientras la lista
+#  esté vacía ([]), la sección no aparece en la web.
+#
+#  asignatura   (obligatorio) Nombre de la asignatura.
+#  titulacion   (obligatorio) Grado o máster en el que se imparte.
+#  curso        (obligatorio) Curso académico entre comillas, p. ej. "2025/26".
+#  horas        (opcional) Horas impartidas (número).
+#  tipo         (opcional) Teoría | Prácticas | Teoría y prácticas | Tutorización
+#  url          (opcional) Enlace a la guía docente.
+# =============================================================================
+
+[]
+
+# Ejemplo (borra el [] de arriba, quita los # y rellena):
+# - asignatura: Nombre de la asignatura
+#   titulacion: Grado en Ingeniería Informática
+#   curso: "2025/26"
+#   horas: 30
+#   tipo: Prácticas

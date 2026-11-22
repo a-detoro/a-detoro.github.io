@@ -1,0 +1,87 @@
+---
+/**
+ * Miniatura optimizada que abre el visor a pantalla completa al pulsarla.
+ * `nombre` es un archivo de /fotos (como se escribe en los YAML) o una
+ * dirección https:// de una imagen en internet, que se descarga y optimiza
+ * al compilar.
+ */
+import { Image, getImage, inferRemoteSize } from 'astro:assets';
+import { buscarFoto } from '../lib/fotos';
+
+interface Props {
+  nombre: string;
+  /** Archivo YAML desde el que se pide (solo para el mensaje de error). */
+  origen: string;
+  pie?: string;
+  alt?: string;
+  /** Fotos con el mismo grupo se recorren con las flechas del visor. */
+  grupo?: string;
+  sizes?: string;
+  class?: string;
+  /** Respeta la proporción original en lugar de recortar. */
+  natural?: boolean;
+  /** Si es una imagen de internet y falla, no se muestra (en vez de romper el build). */
+  opcional?: boolean;
+}
+const {
+  nombre,
+  origen,
+  pie,
+  alt,
+  grupo = 'foto',
+  sizes = '(min-width: 720px) 320px, 100vw',
+  class: className,
+  natural = false,
+  opcional = false,
+} = Astro.props;
+
+const remota = /^https?:\/\//i.test(nombre);
+let src: any;
+let ancho = 0;
+let alto = 0;
+let grande: string | undefined;
+
+try {
+  if (remota) {
+    const t = await inferRemoteSize(nombre);
+    src = nombre;
+    ancho = t.width;
+    alto = t.height;
+  } else {
+    src = buscarFoto(nombre, origen);
+    ancho = src.width;
+    alto = src.height;
+  }
+  const w = Math.min(ancho, 1800);
+  grande = (await getImage({ src, width: w, height: Math.round((alto * w) / ancho), format: 'webp', quality: 82 })).src;
+} catch (e) {
+  if (!(remota && opcional)) throw e;
+  console.warn(`[fotos] ${origen}: no se pudo procesar ${nombre}: ${(e as Error).message}`);
+  grande = undefined;
+}
+const anchos = [360, 640, 960, 1280].filter((w) => w < ancho).concat(Math.min(ancho, 1600));
+---
+{
+  grande && (
+    <a
+      href={grande}
+      class:list={['photo', { 'photo--natural': natural }, className]}
+      data-lightbox={grupo}
+      data-caption={pie}
+      aria-label={pie ? `Ampliar foto: ${pie}` : 'Ampliar foto'}
+    >
+      <Image
+        src={src}
+        width={ancho}
+        height={alto}
+        widths={anchos}
+        sizes={sizes}
+        alt={alt ?? pie ?? ''}
+        loading="lazy"
+        decoding="async"
+        format="webp"
+        quality={78}
+      />
+    </a>
+  )
+}

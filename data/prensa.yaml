@@ -1,0 +1,48 @@
+# =============================================================================
+#  PRENSA Y NOTICIAS (sección "En los medios")
+# =============================================================================
+#  Noticias, entrevistas o artículos en los que apareces o se habla de tu
+#  trabajo. Se ordenan solas por fecha (más reciente primero). Mientras la
+#  lista esté vacía ([]), la sección no aparece en la web.
+#
+#  Para añadir una: copia un bloque, pega el titular, el medio, la fecha y el
+#  enlace. La foto de la noticia se pone sola (ver "foto" abajo).
+#
+#  titulo    (obligatorio) Titular de la noticia.
+#  medio     (obligatorio) Periódico, web o canal (p. ej. Teleprensa).
+#  fecha     (opcional) "2026-03-17" (entre comillas).
+#  url       (opcional) Enlace a la noticia.
+#  resumen   (opcional) Una frase sobre de qué trata.
+#  foto      (opcional) Qué imagen mostrar:
+#              - Si no pones nada, se usa la imagen principal de la propia
+#                noticia: al publicar la web se descarga de su enlace (url).
+#              - Otra imagen de internet: pega su dirección
+#                (foto: https://.../imagen.jpg). Truco: en la noticia, clic
+#                derecho sobre la foto > "Copiar dirección de imagen".
+#              - Una imagen tuya: guárdala en fotos/ y pon su nombre
+#                (foto: prensa-ual.jpg).
+#              - Sin imagen: foto: no
+#            Si la web del periódico falla, la tarjeta sale sin foto y la
+#            web se publica igual.
+# =============================================================================
+
+- titulo: Supercomputación – Algoritmos revoluciona el control del hogar inteligente con Lengua de Signos
+  medio: UAL Noticias
+  fecha: "2026-03-17"
+  url: https://news.ual.es/ciencia/supercomputacion-algoritmos-de-la-ual-revoluciona-el-control-del-hogar-inteligente-con-lengua-de-signos/
+  resumen: Presentación de Smart-LSE-UAL, el sistema de IA que permite controlar en tiempo real un hogar inteligente mediante la Lengua de Signos Española.
+
+- titulo: Supercomputación - Algoritmos de la UAL revoluciona el control del hogar inteligente con Lengua de Signos
+  medio: Teleprensa
+  fecha: "2026-03-17"
+  url: https://www.teleprensa.com/almeria/almeria-sociedad/supercomputacion-algoritmos-ual-revoluciona-control-hogar-inteligente-lengua-signos/202603171816322370316.html
+
+- titulo: Innovador sistema de control del hogar inteligente en lengua de signos
+  medio: Noticias de Almería
+  fecha: "2026-03-17"
+  url: https://www.noticiasdealmeria.com/noticia/232794/almeria/innovador-sistema-de-control-del-hogar-inteligente-en-lengua-de-signos.html
+
+- titulo: Crean un sistema para que personas sordas se comuniquen con los dispositivos en lengua de signos
+  medio: Novaciencia
+  fecha: "2026-03-17"
+  url: https://novaciencia.es/crean-un-sistema-para-que-personas-sordas-se-comuniquen-con-los-dispositivos-en-lengua-de-signos/

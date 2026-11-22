@@ -1,0 +1,49 @@
+# =============================================================================
+#  PREMIOS Y BECAS
+# =============================================================================
+#  Se ordenan solos por año (más reciente primero). Una entrada sin año se
+#  queda donde la escribas en este archivo.
+#
+#  nombre        (obligatorio) Nombre del premio o beca.
+#  tipo          (obligatorio) premio | beca
+#  entidad       (opcional) Quién lo concede.
+#  anio          (opcional) Año o curso, p. ej. 2025 o "2024/25".
+#  descripcion   (opcional) Una o dos frases.
+#  url           (opcional) Enlace a la noticia, resolución, etc.
+#  foto          (opcional) Nombre de una foto de la carpeta fotos/.
+# =============================================================================
+
+- nombre: Best Paper Award
+  tipo: premio
+  entidad: International Conference on Ubiquitous Computing and Ambient Intelligence (UCAmI 2026), Montreal
+  anio: 2026
+  descripcion: Premio al mejor artículo por «Generative Perspective Transformation for Viewpoint-Robust Activity Recognition».
+
+- nombre: Best Paper Award
+  tipo: premio
+  entidad: 17th International Conference on Ubiquitous Computing and Ambient Intelligence (UCAmI 2025), Florencia
+  anio: 2025
+  descripcion: Premio al mejor artículo por «Viewpoint Adaptation of 2D Human Poses using Autoencoders».
+
+- nombre: Reconocimiento al Mejor Trabajo Fin de Grado en Ingeniería Informática
+  tipo: premio
+  anio: "2024/25"
+
+- nombre: Reconocimiento al segundo mejor expediente del Grado en Ingeniería Informática
+  tipo: premio
+
+- nombre: Equipo ganador del Reto Navantia
+  tipo: premio
+  entidad: IndesIAhack 2024 (1ª edición)
+  anio: 2024
+
+- nombre: Beca D-UAL
+  tipo: beca
+  entidad: Universidad de Almería · Centro de Experiencias Michelin de Almería (CEMA)
+  anio: 2025
+  descripcion: Beca para un proyecto de Inteligencia Artificial en el CEMA.
+
+- nombre: Beca de colaboración
+  tipo: beca
+  entidad: Ministerio de Educación
+  descripcion: Desarrollada en el Departamento de Informática de la Universidad de Almería, con el grupo de investigación Supercomputación y Algoritmos (TIC-146).

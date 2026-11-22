@@ -1,0 +1,22 @@
+# build
+dist/
+.astro/
+.vercel/
+
+# dependencias
+node_modules/
+
+# entorno
+.env
+.env.*
+
+# sistema
+.DS_Store
+Thumbs.db
+
+# Documentación personal suelta en la raíz (certificados, expediente...).
+# Los PDF que quieras publicar van en public/papers/.
+/*.pdf
+
+# Claude Code (local)
+.claude/settings.local.json

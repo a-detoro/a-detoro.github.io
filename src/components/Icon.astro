@@ -1,0 +1,25 @@
+---
+import { ICONOS } from '../lib/icons';
+
+interface Props {
+  name?: string;
+  size?: number;
+  class?: string;
+}
+const { name, size = 20, class: className } = Astro.props;
+const icono = (name && ICONOS[name]) || ICONOS.enlace;
+const attrs =
+  icono.kind === 'stroke'
+    ? { fill: 'none', stroke: 'currentColor', 'stroke-width': 1.6, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }
+    : { fill: 'currentColor' };
+---
+<svg
+  class:list={['icon', className]}
+  width={size}
+  height={size}
+  viewBox="0 0 24 24"
+  aria-hidden="true"
+  focusable="false"
+  {...attrs}
+  set:html={icono.body}
+/>

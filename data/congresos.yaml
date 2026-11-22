@@ -1,0 +1,87 @@
+# =============================================================================
+#  CONGRESOS Y PONENCIAS
+# =============================================================================
+#  Se ordenan solos por fecha (más reciente primero).
+#
+#  evento        (obligatorio) Nombre del congreso, jornada o seminario.
+#  titulo        (opcional) Título del trabajo presentado.
+#  autores       (opcional) Autores del trabajo, separados por comas.
+#  fecha         (obligatorio) Año (2025), año-mes (2025-11) o fecha completa
+#                (2025-11-26). Escríbela entre comillas: "2025-11".
+#  lugar         (opcional) Ciudad, país.
+#  tipo          (opcional) Ponencia | Póster | Comunicación | Charla invitada
+#                (texto libre).
+#  ambito        (opcional) internacional | nacional
+#  estado        (opcional) aceptado | presentado
+#                Usa "aceptado" mientras el congreso no se haya celebrado.
+#  premio        (opcional) Premio recibido en el evento.
+#  url           (opcional) Web del evento o de la presentación.
+#  foto          (opcional) Nombre de una foto de la carpeta fotos/,
+#                p. ej. ucami-2025.jpg
+# =============================================================================
+
+- evento: International Symposium on Ambient Intelligence (ISAmI 2026)
+  titulo: Synthetic Data Generation for Human Activity Recognition in Smart Environments via Pose-Driven Animation and Domain-Adaptive Augmentation
+  autores: A. De Toro-Castro, M. Lupión, V. González-Ruiz, J.F. Sanjuan, P.M. Ortigosa
+  fecha: "2026-10-21"
+  lugar: Nápoles, Italia
+  tipo: Comunicación
+  ambito: internacional
+
+- evento: International Conference on Ubiquitous Computing and Ambient Intelligence (UCAmI 2026)
+  titulo: Generative Perspective Transformation for Viewpoint-Robust Activity Recognition
+  autores: A. De Toro-Castro, M. Lupión, V. González-Ruiz, J.F. Sanjuan, P.M. Ortigosa
+  fecha: "2026-10-14"
+  lugar: Montreal, Canadá
+  tipo: Comunicación
+  ambito: internacional
+  premio: Best Paper Award
+
+- evento: International Conference on Computational and Mathematical Methods in Science and Engineering (CMMSE 2026)
+  titulo: A Memory-Efficient Fine-Tuning Approach for Text-Guided Generative Image Editing Pipelines
+  autores: A. De Toro-Castro, M. Lupión, V. González-Ruiz, J.F. Sanjuan, P.M. Ortigosa
+  fecha: "2026-07-02"
+  lugar: Rota, España
+  tipo: Comunicación
+  ambito: internacional
+
+- evento: XXXVI Jornadas de la Sociedad de Arquitectura y Tecnología de Computadores (SARTECO 2026)
+  titulo: Framework paralelo para carga y aumento de datos durante el entrenamiento de modelos de deep learning
+  autores: A. De Toro-Castro, M. Lupión, V. González-Ruiz, J.F. Sanjuan, P.M. Ortigosa
+  fecha: "2026-06-17"
+  lugar: Madrid, España
+  tipo: Comunicación
+  ambito: nacional
+
+- evento: XXXVI Jornadas de la Sociedad de Arquitectura y Tecnología de Computadores (SARTECO 2026)
+  titulo: Aumento adaptativo paralelo de imágenes sintéticas para la estimación de pose humana en el espectro térmico
+  autores: A. De Toro-Castro, M. Lupión, J.F. Sanjuan, V. González-Ruiz, P.M. Ortigosa
+  fecha: "2026-06-17"
+  lugar: Madrid, España
+  tipo: Comunicación
+  ambito: nacional
+
+- evento: 17th International Conference on Ubiquitous Computing and Ambient Intelligence (UCAmI 2025)
+  titulo: Viewpoint Adaptation of 2D Human Poses using Autoencoders
+  autores: A. De Toro-Castro, M. Lupión, F. Cruciani, V. González-Ruiz, J.F. Sanjuan, P.M. Ortigosa
+  fecha: "2025-11-26"
+  lugar: Florencia, Italia
+  tipo: Comunicación
+  ambito: internacional
+  premio: Best Paper Award
+
+- evento: 23rd International Conference on Computational and Mathematical Methods in Science and Engineering & International Conference in HPC (CMMSE 2025)
+  titulo: Parallel Input Pipeline for Dynamic Data Augmentation in Deep Learning
+  autores: M. Lupión, A. De Toro-Castro, J.F. Sanjuan, V. González-Ruiz, P.M. Ortigosa
+  fecha: "2025-07-07"
+  lugar: Rota, España
+  tipo: Comunicación
+  ambito: internacional
+
+- evento: 16th International Symposium on Ambient Intelligence (ISAmI 2025)
+  titulo: Smart Home control through Sign Language Recognition
+  autores: A. De Toro-Castro, M. Lupión, V. González-Ruiz, J.F. Sanjuan, P.M. Ortigosa
+  fecha: "2025-06-25"
+  lugar: Lille, Francia
+  tipo: Comunicación
+  ambito: internacional

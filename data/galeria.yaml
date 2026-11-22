@@ -1,0 +1,27 @@
+# =============================================================================
+#  GALERÍA DE FOTOS
+# =============================================================================
+#  1. Copia la foto (jpg, png o webp) a la carpeta fotos/ del proyecto.
+#     No hace falta reducirla: al publicar se redimensiona y comprime sola.
+#  2. Añade aquí un bloque con su nombre de archivo.
+#
+#  Se ordenan solas por fecha (más reciente primero). Mientras la lista esté
+#  vacía ([]), la sección no aparece en la web.
+#
+#  foto    (obligatorio) Nombre del archivo dentro de fotos/, p. ej. ucami-2025.jpg
+#  pie     (opcional) Texto que se ve sobre la foto y en el visor.
+#  alt     (opcional) Descripción para lectores de pantalla. Si falta se usa el pie.
+#  fecha   (opcional) "2025", "2025-11" o "2025-11-26".
+#  lugar   (opcional) Ciudad, país.
+#
+#  Para poner una foto dentro de un congreso, premio, puesto o titulación,
+#  usa el campo foto de esa entrada en su propio archivo (congresos.yaml...).
+# =============================================================================
+
+[]
+
+# Ejemplo (borra el [] de arriba, quita los # y rellena):
+# - foto: ucami-2025.jpg
+#   pie: Recogiendo el Best Paper Award en UCAmI 2025
+#   fecha: "2025-11"
+#   lugar: Florencia, Italia

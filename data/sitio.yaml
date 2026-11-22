@@ -1,0 +1,21 @@
+# =============================================================================
+#  CONFIGURACIÓN GENERAL DEL SITIO (SEO y metadatos)
+# =============================================================================
+#  titulo       Título de la pestaña del navegador y de Google.
+#  descripcion  Frase corta (≤ 160 caracteres) que aparece en Google y al
+#               compartir el enlace en redes sociales.
+#  url          Dirección pública final, sin barra al final
+#               (p. ej. https://antoniodetoro.vercel.app o tu dominio propio).
+#               Si se deja vacía, en Vercel se usa automáticamente la URL del
+#               proyecto.
+#  imagen_og    Imagen que se muestra al compartir el enlace (1200x630 px).
+#               Ruta relativa a la carpeta public/, p. ej. /og.jpg
+#               Si se deja vacía se usa la foto del perfil (si existe).
+#  idioma       Código de idioma de la página (es / en).
+# =============================================================================
+
+titulo: Antonio De Toro Castro · Investigador en visión artificial
+descripcion: Investigador predoctoral FPI en la Universidad de Almería. Visión artificial, estimación de pose humana, modelos generativos y computación paralela para deep learning.
+url: ""
+imagen_og: ""
+idioma: es

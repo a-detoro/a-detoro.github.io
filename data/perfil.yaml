@@ -1,0 +1,93 @@
+# =============================================================================
+#  PERFIL: cabecera (hero), "Sobre mí" y "Contacto"
+# =============================================================================
+#  Cualquier campo opcional puede dejarse vacío ("") o borrarse: la web lo
+#  oculta automáticamente, sin dejar huecos ni textos de relleno.
+#
+#  nombre           Nombre completo.
+#  cargo            Puesto actual.
+#  afiliacion       Universidad / institución.
+#  grupo            (opcional) Grupo de investigación.
+#  ubicacion        (opcional) Ciudad, país.
+#  foto             (opcional) Tu foto principal, dentro de la carpeta fotos/
+#                   (p. ej. perfil.jpg). Sale en redondo junto al nombre, en
+#                   la portada. Mejor cuadrada y con la cara centrada.
+#  foto_sobre_mi    (opcional) Otra foto (vertical) para la sección "Sobre mí".
+#  fondo            (opcional) Imagen de fondo de la portada, en fotos/
+#                   (p. ej. fondo.jpg, horizontal). Se oscurece sola para que
+#                   el texto se lea bien.
+#  autor_destacado  Cómo apareces en las listas de autores; se resalta en
+#                   negrita en publicaciones y congresos.
+#  destacado        (opcional) Insignia de la portada con el logro más relevante.
+#                   texto: lo que se lee · enlace: a dónde lleva al pulsarla.
+#  bio              Biografía breve. Deja una línea en blanco para separar
+#                   párrafos.
+#  lineas_investigacion
+#                   Lista de líneas. Cada una con:
+#                     titulo       nombre de la línea
+#                     descripcion  (opcional) una frase
+#  idiomas          (opcional) Lista de { idioma, nivel }.
+#  email            (opcional) Correo de contacto.
+#  perfiles         (opcional) Lista de { red, url }. Valores de "red":
+#                   google_scholar, researchgate, orcid, github, linkedin,
+#                   institucional, dblp, scopus, arxiv, huggingface, x,
+#                   bluesky, youtube, web
+# =============================================================================
+
+nombre: Antonio De Toro Castro
+cargo: Investigador predoctoral (contrato FPI)
+afiliacion: Universidad de Almería
+grupo: Grupo de investigación Supercomputación y Algoritmos (TIC-146)
+ubicacion: Almería, España
+foto: ""
+foto_sobre_mi: ""
+fondo: ""
+autor_destacado: De Toro-Castro
+
+destacado:
+  texto: Best Paper Award · UCAmI 2025 y 2026
+  enlace: "#premios"
+
+bio: |
+  Soy investigador predoctoral con contrato FPI en la Universidad de Almería
+  y graduado en Ingeniería Informática por la misma universidad, donde recibí
+  el reconocimiento al mejor Trabajo Fin de Grado del curso 2024/25.
+
+  Mi investigación se centra en la visión artificial con deep learning:
+  estimación y adaptación de pose humana, modelos generativos y la
+  computación paralela aplicada al entrenamiento de redes neuronales.
+
+lineas_investigacion:
+  - titulo: Visión artificial
+    descripcion: Percepción visual automática con redes neuronales profundas.
+  - titulo: Vision Transformers (ViT)
+    descripcion: Arquitecturas basadas en atención aplicadas a imagen.
+  - titulo: Modelos de difusión
+    descripcion: Modelos generativos para la síntesis de imágenes.
+  - titulo: Flow matching
+    descripcion: Modelos generativos basados en flujos continuos.
+  - titulo: Pose humana 2D y 3D
+    descripcion: Estimación de pose y adaptación del punto de vista.
+  - titulo: Gaussian splatting
+    descripcion: Representación y renderizado 3D de escenas.
+  - titulo: Computación paralela para deep learning
+    descripcion: Pipelines paralelos de carga y aumento de datos.
+
+idiomas:
+  - idioma: Inglés
+    nivel: C1 (certificado)
+
+email: ""
+
+perfiles:
+  - red: orcid
+    url: https://orcid.org/0009-0005-7681-0282
+  - red: linkedin
+    url: https://es.linkedin.com/in/antonio-de-toro-castro-88a922337
+  - red: github
+    url: https://github.com/a-detoro
+# Para añadir más, copia un bloque. Ejemplos:
+#   - red: google_scholar
+#     url: https://scholar.google.com/citations?user=XXXX
+#   - red: researchgate
+#     url: https://www.researchgate.net/profile/XXXX

@@ -1,0 +1,23 @@
+# =============================================================================
+#  PROYECTOS
+# =============================================================================
+#  Se ordenan solos por año (más reciente primero). Mientras la lista esté
+#  vacía ([]), la sección no aparece en la web.
+#
+#  nombre        (obligatorio) Nombre del proyecto.
+#  descripcion   (obligatorio) Una o dos frases.
+#  tecnologias   (opcional) Lista, p. ej. [PyTorch, CUDA, Python]
+#  anio          (opcional) Año.
+#  rol           (opcional) Tu papel, p. ej. "Investigador", "Desarrollador".
+#  url           (opcional) Enlace al repositorio o web del proyecto.
+#  imagen        (opcional) Ruta a una imagen en public/, p. ej. /proyectos/x.jpg
+# =============================================================================
+
+[]
+
+# Ejemplo (borra el [] de arriba, quita los # y rellena):
+# - nombre: Nombre del proyecto
+#   descripcion: Qué hace y para qué sirve.
+#   tecnologias: [Python, PyTorch]
+#   anio: 2025
+#   url: https://github.com/usuario/repo

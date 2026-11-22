@@ -1,0 +1,51 @@
+---
+import Icon from './Icon.astro';
+import { NOMBRES_RED } from '../lib/icons';
+import { perfil } from '../lib/data';
+
+interface Props {
+  /** icons: fila de iconos redondos · cards: tarjetas con nombre y dirección. */
+  variant?: 'icons' | 'cards';
+  email?: boolean;
+}
+const { variant = 'icons', email = false } = Astro.props;
+const enlaces = [
+  ...(email && perfil.email ? [{ red: 'mail', url: `mailto:${perfil.email}`, nombre: 'Email', texto: perfil.email }] : []),
+  ...perfil.perfiles.map((p) => ({
+    red: p.red,
+    url: p.url!,
+    nombre: NOMBRES_RED[p.red] ?? p.red,
+    texto: p.url!.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''),
+  })),
+];
+---
+{
+  enlaces.length > 0 &&
+    (variant === 'icons' ? (
+      <ul class="profiles">
+        {enlaces.map((e) => (
+          <li>
+            <a href={e.url} rel="me noopener" target={e.red === 'mail' ? undefined : '_blank'} aria-label={e.nombre} title={e.nombre}>
+              <Icon name={e.red} size={18} />
+            </a>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <ul class="contact-grid">
+        {enlaces.map((e, i) => (
+          <li data-reveal style={`--d:${i * 60}ms`}>
+            <a class="card contact-card" href={e.url} rel="me noopener" target={e.red === 'mail' ? undefined : '_blank'}>
+              <span class="contact-card__icon">
+                <Icon name={e.red} size={20} />
+              </span>
+              <span>
+                <span class="contact-card__name">{e.nombre}</span>
+                <span class="contact-card__text">{e.texto}</span>
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    ))
+}

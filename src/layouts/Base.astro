@@ -1,0 +1,254 @@
+---
+import '@fontsource-variable/inter';
+import '../styles/global.css';
+import Icon from '../components/Icon.astro';
+import { sitio, perfil } from '../lib/data';
+
+interface Props {
+  nav: { id: string; titulo: string }[];
+}
+const { nav } = Astro.props;
+
+const site = Astro.site;
+const canonical = site ? new URL(Astro.url.pathname, site).href : undefined;
+const imagenRel = sitio.imagen_og || perfil.foto;
+const imagen = imagenRel && site ? new URL(imagenRel, site).href : undefined;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: perfil.nombre,
+  jobTitle: perfil.cargo,
+  affiliation: { '@type': 'CollegeOrUniversity', name: perfil.afiliacion },
+  ...(perfil.ubicacion && { address: perfil.ubicacion }),
+  ...(perfil.email && { email: `mailto:${perfil.email}` }),
+  ...(canonical && { url: canonical }),
+  ...(imagen && { image: imagen }),
+  ...(perfil.lineas_investigacion.length && { knowsAbout: perfil.lineas_investigacion.map((l) => l.titulo) }),
+  ...(perfil.perfiles.length && { sameAs: perfil.perfiles.map((p) => p.url) }),
+};
+---
+<!doctype html>
+<html lang={sitio.idioma}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{sitio.titulo}</title>
+    <meta name="description" content={sitio.descripcion} />
+    <meta name="author" content={perfil.nombre} />
+    <meta name="color-scheme" content="dark" />
+    <meta name="theme-color" content="#0b0b0c" />
+    {canonical && <link rel="canonical" href={canonical} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+
+    <!-- Open Graph / redes sociales -->
+    <meta property="og:type" content="profile" />
+    <meta property="og:title" content={sitio.titulo} />
+    <meta property="og:description" content={sitio.descripcion} />
+    <meta property="og:locale" content={sitio.idioma === 'es' ? 'es_ES' : 'en_US'} />
+    {canonical && <meta property="og:url" content={canonical} />}
+    {imagen && <meta property="og:image" content={imagen} />}
+    <meta name="twitter:card" content={imagen ? 'summary_large_image' : 'summary'} />
+    <meta name="twitter:title" content={sitio.titulo} />
+    <meta name="twitter:description" content={sitio.descripcion} />
+    {imagen && <meta name="twitter:image" content={imagen} />}
+
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+    <!-- Activa las animaciones solo si hay JavaScript (sin JS todo se ve igual, sin animar). -->
+    <script is:inline>document.documentElement.classList.add('js');</script>
+  </head>
+  <body>
+    <a class="skip" href="#contenido">Saltar al contenido</a>
+
+    <header class="topbar" data-topbar>
+      <div class="container topbar__inner">
+        <a class="topbar__brand" href="#inicio">
+          <span class="accent">{perfil.nombre.charAt(0)}</span>{perfil.nombre.slice(1)}
+        </a>
+        <button class="topbar__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú" data-menu-toggle>
+          <Icon name="menu" size={24} class="icon-open" />
+          <Icon name="cerrar" size={24} class="icon-close" />
+        </button>
+        <nav id="menu" class="topbar__nav" aria-label="Secciones">
+          <ul>
+            {nav.map((n) => (
+              <li><a href={`#${n.id}`} data-nav={n.id}>{n.titulo}</a></li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="contenido">
+      <slot />
+    </main>
+
+    <footer class="footer">
+      <div class="container footer__inner">
+        <a class="topbar__brand" href="#inicio">
+          <span class="accent">{perfil.nombre.charAt(0)}</span>{perfil.nombre.slice(1)}
+        </a>
+        <span>
+          © {new Date().getFullYear()} · Actualizado el {new Date().toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' })}
+        </span>
+      </div>
+    </footer>
+
+    <a class="to-top" href="#inicio" aria-label="Volver arriba" data-to-top>
+      <Icon name="arriba" size={20} />
+    </a>
+
+    <!-- Visor de fotos (se abre al pulsar cualquier foto) -->
+    <dialog class="lightbox" aria-label="Visor de fotos" data-lb>
+      <figure class="lightbox__figure">
+        <img alt="" data-lb-img />
+        <figcaption data-lb-caption></figcaption>
+      </figure>
+      <span class="lightbox__count" data-lb-count></span>
+      <button class="lightbox__btn lightbox__close" type="button" aria-label="Cerrar" data-lb-close>
+        <Icon name="cerrar" size={22} />
+      </button>
+      <button class="lightbox__btn lightbox__prev" type="button" aria-label="Foto anterior" data-lb-prev>
+        <Icon name="izquierda" size={22} />
+      </button>
+      <button class="lightbox__btn lightbox__next" type="button" aria-label="Foto siguiente" data-lb-next>
+        <Icon name="punto" size={22} />
+      </button>
+    </dialog>
+
+    <script>
+      const root = document.documentElement;
+      const topbar = document.querySelector<HTMLElement>('[data-topbar]')!;
+      const toTop = document.querySelector<HTMLElement>('[data-to-top]')!;
+      const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]')!;
+      const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-nav]')];
+      const sections = links
+        .map((a) => document.getElementById(a.dataset.nav!))
+        .filter((el): el is HTMLElement => el !== null);
+
+      /* ---------- menú móvil */
+      const setMenu = (open: boolean) => {
+        topbar.classList.toggle('is-open', open);
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+        root.classList.toggle('no-scroll', open);
+      };
+      toggle.addEventListener('click', () => setMenu(!topbar.classList.contains('is-open')));
+      links.forEach((a) => a.addEventListener('click', () => setMenu(false)));
+      document.addEventListener('keydown', (e) => e.key === 'Escape' && setMenu(false));
+
+      /* ---------- barra superior, botón "arriba" y sección activa */
+      let current = '';
+      let ticking = false;
+      function update() {
+        ticking = false;
+        const y = window.scrollY;
+        topbar.classList.toggle('is-scrolled', y > 24);
+        toTop.classList.toggle('is-visible', y > window.innerHeight * 0.8);
+
+        const line = window.innerHeight * 0.35;
+        const atBottom = window.innerHeight + y >= root.scrollHeight - 4;
+        let id = '';
+        for (const s of sections) if (s.getBoundingClientRect().top <= line) id = s.id;
+        if (atBottom && sections.length) id = sections[sections.length - 1].id;
+        if (id === current) return;
+        current = id;
+        links.forEach((a) => (a.dataset.nav === id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+      }
+      const onScroll = () => {
+        if (!ticking) {
+          ticking = true;
+          requestAnimationFrame(update);
+        }
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      window.addEventListener('resize', onScroll, { passive: true });
+      update();
+
+      /* ---------- aparición al hacer scroll y contadores */
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const countUp = (el: HTMLElement) => {
+        const end = Number(el.dataset.count);
+        if (reduce || !end) return;
+        const t0 = performance.now();
+        const dur = 1100;
+        const step = (t: number) => {
+          const p = Math.min(1, (t - t0) / dur);
+          el.textContent = String(Math.round(end * (1 - Math.pow(1 - p, 3))));
+          if (p < 1) requestAnimationFrame(step);
+        };
+        el.textContent = '0';
+        requestAnimationFrame(step);
+      };
+      const io = new IntersectionObserver(
+        (entries) => {
+          for (const e of entries) {
+            if (!e.isIntersecting) continue;
+            const el = e.target as HTMLElement;
+            el.classList.add('is-visible');
+            el.querySelectorAll<HTMLElement>('[data-count]').forEach(countUp);
+            io.unobserve(el);
+          }
+        },
+        { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
+      );
+      document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
+
+      /* ---------- visor de fotos */
+      const lb = document.querySelector<HTMLDialogElement>('[data-lb]')!;
+      const lbImg = lb.querySelector<HTMLImageElement>('[data-lb-img]')!;
+      const lbCap = lb.querySelector<HTMLElement>('[data-lb-caption]')!;
+      const lbCount = lb.querySelector<HTMLElement>('[data-lb-count]')!;
+      let grupo: HTMLAnchorElement[] = [];
+      let idx = 0;
+
+      const mostrar = (i: number) => {
+        idx = (i + grupo.length) % grupo.length;
+        const a = grupo[idx];
+        const thumb = a.querySelector('img');
+        lbImg.classList.remove('is-loaded');
+        lbImg.onload = () => lbImg.classList.add('is-loaded');
+        lbImg.src = a.href;
+        lbImg.alt = thumb?.alt ?? '';
+        lbCap.textContent = a.dataset.caption ?? '';
+        lbCap.hidden = !a.dataset.caption;
+        lbCount.textContent = grupo.length > 1 ? `${idx + 1} / ${grupo.length}` : '';
+        lb.classList.toggle('is-single', grupo.length < 2);
+        if (lbImg.complete) lbImg.classList.add('is-loaded');
+      };
+      const cerrar = () => {
+        lb.close();
+        root.classList.remove('no-scroll');
+      };
+
+      document.addEventListener('click', (e) => {
+        const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[data-lightbox]');
+        if (!a || typeof lb.showModal !== 'function') return;
+        e.preventDefault();
+        grupo = [...document.querySelectorAll<HTMLAnchorElement>(`a[data-lightbox="${a.dataset.lightbox}"]`)];
+        mostrar(grupo.indexOf(a));
+        lb.showModal();
+        root.classList.add('no-scroll');
+      });
+      lb.querySelector('[data-lb-close]')!.addEventListener('click', cerrar);
+      lb.querySelector('[data-lb-prev]')!.addEventListener('click', () => mostrar(idx - 1));
+      lb.querySelector('[data-lb-next]')!.addEventListener('click', () => mostrar(idx + 1));
+      lb.addEventListener('close', () => root.classList.remove('no-scroll'));
+      // Pulsar fuera de la foto cierra el visor.
+      lb.addEventListener('click', (e) => e.target === lb && cerrar());
+      lb.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowLeft') mostrar(idx - 1);
+        if (e.key === 'ArrowRight') mostrar(idx + 1);
+      });
+      // Deslizar en móvil.
+      let x0: number | null = null;
+      lb.addEventListener('touchstart', (e) => (x0 = e.touches[0].clientX), { passive: true });
+      lb.addEventListener('touchend', (e) => {
+        if (x0 === null || grupo.length < 2) return;
+        const dx = e.changedTouches[0].clientX - x0;
+        if (Math.abs(dx) > 50) mostrar(idx + (dx < 0 ? 1 : -1));
+        x0 = null;
+      });
+    </script>
+  </body>
+</html>

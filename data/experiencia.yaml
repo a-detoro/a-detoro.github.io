@@ -1,0 +1,34 @@
+# =============================================================================
+#  EXPERIENCIA PROFESIONAL
+# =============================================================================
+#  Se ordena sola: primero el puesto actual y después por fecha (más reciente
+#  primero). Una entrada sin fechas se queda donde la escribas en este archivo.
+#
+#  puesto       (obligatorio) Cargo o puesto.
+#  entidad      (obligatorio) Empresa, universidad o grupo.
+#  inicio       (opcional) "2025" o "2025-10" (entre comillas).
+#  fin          (opcional) "2026" o "2026-01". Escribe actualidad si sigue
+#               vigente.
+#  duracion     (opcional) Texto libre si no quieres poner fechas exactas,
+#               p. ej. "3 meses".
+#  lugar        (opcional) Ciudad.
+#  descripcion  (opcional) Una o dos frases.
+#  foto         (opcional) Nombre de una foto de la carpeta fotos/.
+# =============================================================================
+
+- puesto: Investigador predoctoral (contrato FPI)
+  entidad: Universidad de Almería
+  fin: actualidad
+  lugar: Almería
+
+- puesto: Analista informático
+  entidad: Grupo de investigación Supercomputación y Algoritmos (TIC-146), Universidad de Almería
+  inicio: "2026-03"
+  fin: "2026-07"
+  duracion: Jornada completa
+  lugar: Almería
+
+- puesto: Becario D-UAL · Proyecto de Inteligencia Artificial
+  entidad: Centro de Experiencias Michelin de Almería (CEMA)
+  fin: "2025"
+  lugar: Almería

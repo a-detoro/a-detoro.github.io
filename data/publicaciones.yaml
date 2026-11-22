@@ -1,0 +1,46 @@
+# =============================================================================
+#  PUBLICACIONES
+# =============================================================================
+#  Se ordenan solas por año (más reciente primero). Para añadir una, copia un
+#  bloque completo (desde el guion "- titulo:") y cambia los valores.
+#
+#  titulo       (obligatorio) Título del trabajo.
+#  autores      (obligatorio) Autores separados por comas, como en el paper.
+#  tipo         (obligatorio) revista | congreso | capitulo | preprint | tesis
+#  publicacion  (obligatorio) Revista o congreso donde se publica.
+#  serie        (opcional) Serie editorial, p. ej. "Springer LNNS".
+#  anio         (obligatorio) Año, p. ej. 2025
+#  estado       (opcional) publicado | aceptado | en revision
+#               Si se omite se considera "publicado" y no se muestra etiqueta.
+#  doi          (opcional) Solo el DOI, sin https://doi.org/
+#  pdf          (opcional) Enlace al PDF (o ruta /papers/archivo.pdf si lo
+#               guardas en public/papers/).
+#  url          (opcional) Otro enlace (arXiv, web del congreso, código...).
+#  indicios     (opcional) Indicios de calidad, p. ej. "JCR (2025) = 2.7 (Q2)".
+#  premio       (opcional) Premio recibido por el trabajo.
+# =============================================================================
+
+- titulo: A parallel framework for data input pipelines and online data augmentation in deep learning
+  autores: A. De Toro-Castro, M. Lupión, V. González-Ruiz, J.F. Sanjuan, P.M. Ortigosa
+  tipo: revista
+  publicacion: The Journal of Supercomputing, 82, 389
+  anio: 2026
+  doi: 10.1007/s11227-026-08543-0
+  indicios: JCR (2025) = 3.5 (Q2)
+
+- titulo: Viewpoint Adaptation of 2D Human Poses using Autoencoders
+  autores: A. De Toro-Castro, M. Lupión, F. Cruciani, V. González-Ruiz, J.F. Sanjuan, P.M. Ortigosa
+  tipo: congreso
+  publicacion: Proceedings of the 17th International Conference on Ubiquitous Computing and Ambient Intelligence (UCAmI 2025)
+  serie: Springer LNNS
+  anio: 2025
+  doi: 10.1007/978-3-032-16995-2_13
+  premio: Best Paper Award
+
+- titulo: Smart Home control through Sign Language Recognition
+  autores: A. De Toro-Castro, M. Lupión, V. González-Ruiz, J.F. Sanjuan, P.M. Ortigosa
+  tipo: congreso
+  publicacion: Proceedings of the 16th International Symposium on Ambient Intelligence (ISAmI 2025)
+  serie: Springer LNNS
+  anio: 2025
+  doi: 10.1007/978-3-032-14138-5_6

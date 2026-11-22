@@ -1,0 +1,41 @@
+# =============================================================================
+#  FORMACIÓN ACADÉMICA (línea temporal)
+# =============================================================================
+#  Se ordena sola por fecha (más reciente primero). Una entrada sin fechas se
+#  queda en la posición en la que la escribas dentro de este archivo.
+#
+#  titulo        (obligatorio) Titulación (grado, máster, doctorado...).
+#  institucion   (obligatorio) Universidad o centro.
+#  inicio        (opcional) Año de inicio, p. ej. "2021".
+#  fin           (opcional) Año de fin, o actualidad si estás cursándolo.
+#  nota          (opcional) Nota media u otro dato, p. ej. "Nota media: 8,27".
+#  descripcion   (opcional) Programa de doctorado, línea, director/a...
+#  trabajo       (opcional) Trabajo final (TFG, TFM, tesis):
+#                  tipo    TFG | TFM | Tesis doctoral
+#                  titulo  título del trabajo
+#                  url     (opcional) enlace al repositorio o al PDF
+#  foto          (opcional) Nombre de una foto de la carpeta fotos/,
+#                p. ej. graduacion.jpg
+#  distinciones  (opcional) Lista de premios y becas obtenidos durante esa
+#                etapa. Aparecen como insignias dentro de la entrada.
+# =============================================================================
+
+- titulo: Doctorado en Informática
+  institucion: Universidad de Almería
+  fin: actualidad
+
+- titulo: Máster en Ingeniería Informática
+  institucion: Universidad de Almería
+  trabajo:
+    tipo: TFM
+    titulo: Sistema para la Generación de Datos Multiperspectiva basado en Síntesis de Movimiento y Ajuste Fino de Modelos de Difusión
+
+- titulo: Grado en Ingeniería Informática
+  institucion: Universidad de Almería
+  fin: "2025"
+  trabajo:
+    tipo: TFG
+    titulo: Sistema de Reconocimiento e Interpretación de Lengua de Signos mediante Inteligencia Artificial
+  distinciones:
+    - Reconocimiento al Mejor TFG en Ingeniería Informática (curso 2024/25)
+    - Reconocimiento al segundo mejor expediente del Grado en Ingeniería Informática
