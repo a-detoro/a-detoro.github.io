@@ -11,6 +11,9 @@
 #  descripcion   (opcional) Una o dos frases.
 #  url           (opcional) Enlace a la noticia, resolución, etc.
 #  foto          (opcional) Nombre de una foto de la carpeta fotos/.
+#
+#  Inglés: cualquier campo de texto admite su versión en inglés con el sufijo
+#  _en (p. ej. titulo_en). Si falta, la web en inglés usa el texto en español.
 # =============================================================================
 
 - nombre: Best Paper Award
@@ -18,32 +21,54 @@
   entidad: International Conference on Ubiquitous Computing and Ambient Intelligence (UCAmI 2026), Montreal
   anio: 2026
   descripcion: Premio al mejor artículo por «Generative Perspective Transformation for Viewpoint-Robust Activity Recognition».
+  descripcion_en: Best paper award for “Generative Perspective Transformation for Viewpoint-Robust Activity Recognition”.
 
 - nombre: Best Paper Award
   tipo: premio
   entidad: 17th International Conference on Ubiquitous Computing and Ambient Intelligence (UCAmI 2025), Florencia
+  entidad_en: 17th International Conference on Ubiquitous Computing and Ambient Intelligence (UCAmI 2025), Florence
   anio: 2025
   descripcion: Premio al mejor artículo por «Viewpoint Adaptation of 2D Human Poses using Autoencoders».
+  descripcion_en: Best paper award for “Viewpoint Adaptation of 2D Human Poses using Autoencoders”.
 
 - nombre: Reconocimiento al Mejor Trabajo Fin de Grado en Ingeniería Informática
+  nombre_en: Award for the best Bachelor's thesis in Computer Engineering
   tipo: premio
+  entidad: Escuela Superior de Ingeniería (ESI), Universidad de Almería
+  entidad_en: School of Engineering (ESI), University of Almería
   anio: "2024/25"
 
 - nombre: Reconocimiento al segundo mejor expediente del Grado en Ingeniería Informática
+  nombre_en: Award for the second-best academic record in the Bachelor's Degree in Computer Engineering
   tipo: premio
+  entidad: Premios Michelin ESI 2026 · Michelin y Universidad de Almería
+  entidad_en: Michelin ESI Awards 2026 · Michelin and University of Almería
+  anio: 2026
+  descripcion: Segundo puesto en la categoría de Ingeniería Informática, incorporada por primera vez a los premios.
+  descripcion_en: Second place in the Computer Engineering category, included in the awards for the first time.
+  url: https://www.ondacero.es/emisoras/andalucia/almeria/noticias/ual-michelin-premian-talento-ingenieril-abren-puerta-era-digital_2026033069caca006b2f8835925c8dee.html
 
 - nombre: Equipo ganador del Reto Navantia
+  nombre_en: Winning team of the Navantia Challenge
   tipo: premio
   entidad: IndesIAhack 2024 (1ª edición)
+  entidad_en: IndesIAhack 2024 (1st edition)
   anio: 2024
 
 - nombre: Beca D-UAL
+  nombre_en: D-UAL grant
   tipo: beca
   entidad: Universidad de Almería · Centro de Experiencias Michelin de Almería (CEMA)
-  anio: 2025
+  entidad_en: University of Almería · Michelin Experience Centre Almería (CEMA)
+  anio: "2024/25"
   descripcion: Beca para un proyecto de Inteligencia Artificial en el CEMA.
+  descripcion_en: Grant for an Artificial Intelligence project at CEMA.
 
 - nombre: Beca de colaboración
+  nombre_en: Collaboration grant
   tipo: beca
   entidad: Ministerio de Educación
+  entidad_en: Spanish Ministry of Education
+  anio: "2024/25"
   descripcion: Desarrollada en el Departamento de Informática de la Universidad de Almería, con el grupo de investigación Supercomputación y Algoritmos (TIC-146).
+  descripcion_en: Carried out at the Department of Informatics of the University of Almería, with the Supercomputing and Algorithms research group (TIC-146).

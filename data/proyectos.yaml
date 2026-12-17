@@ -6,18 +6,28 @@
 #
 #  nombre        (obligatorio) Nombre del proyecto.
 #  descripcion   (obligatorio) Una o dos frases.
+#  principal     (opcional) true para destacarlo: ocupa todo el ancho y lleva
+#                la etiqueta "Proyecto principal".
 #  tecnologias   (opcional) Lista, p. ej. [PyTorch, CUDA, Python]
 #  anio          (opcional) Año.
 #  rol           (opcional) Tu papel, p. ej. "Investigador", "Desarrollador".
-#  url           (opcional) Enlace al repositorio o web del proyecto.
-#  imagen        (opcional) Ruta a una imagen en public/, p. ej. /proyectos/x.jpg
+#  url           (opcional) Enlace a la web o al repositorio del proyecto.
+#  imagen        (opcional) Foto de la carpeta fotos/ o dirección https://
+#  logo          (opcional) Logo en lugar de foto: se muestra entero, sin
+#                recortar. Archivo de fotos/ o dirección https://
+#  logo_oscuro   (opcional) Versión del logo para el tema oscuro (letras
+#                claras). Si falta, se usa el mismo logo en los dos temas.
+#
+#  Inglés: añade el mismo campo con _en (descripcion_en, rol_en...). Si falta,
+#  se usa el texto en español.
 # =============================================================================
 
-[]
-
-# Ejemplo (borra el [] de arriba, quita los # y rellena):
-# - nombre: Nombre del proyecto
-#   descripcion: Qué hace y para qué sirve.
-#   tecnologias: [Python, PyTorch]
-#   anio: 2025
-#   url: https://github.com/usuario/repo
+- nombre: SmartHome UAL
+  principal: true
+  descripcion: Laboratorio de hogar inteligente de la Universidad de Almería. Una vivienda real y completamente sensorizada donde se investiga en inteligencia artificial, IoT y supercomputación para mejorar la autonomía, la salud y la accesibilidad de las personas.
+  descripcion_en: The smart home laboratory of the University of Almería. A real, fully sensorised house where artificial intelligence, IoT and supercomputing research is carried out to improve people's autonomy, health and accessibility.
+  rol: Investigador
+  rol_en: Researcher
+  url: https://smarthomeual.com/
+  logo: https://smarthomeual.com/assets/img/logo/logo.png
+  logo_oscuro: https://smarthomeual.com/assets/img/logo/logo-light.webp

@@ -14,21 +14,32 @@
 #  lugar        (opcional) Ciudad.
 #  descripcion  (opcional) Una o dos frases.
 #  foto         (opcional) Nombre de una foto de la carpeta fotos/.
+#
+#  Inglés: cualquier campo de texto admite su versión en inglés con el sufijo
+#  _en (p. ej. titulo_en). Si falta, la web en inglés usa el texto en español.
 # =============================================================================
 
 - puesto: Investigador predoctoral (contrato FPI)
+  puesto_en: Predoctoral researcher (FPI contract)
   entidad: Universidad de Almería
+  entidad_en: University of Almería
+  inicio: "2026"
   fin: actualidad
   lugar: Almería
 
 - puesto: Analista informático
+  puesto_en: IT analyst
   entidad: Grupo de investigación Supercomputación y Algoritmos (TIC-146), Universidad de Almería
+  entidad_en: Supercomputing and Algorithms research group (TIC-146), University of Almería
   inicio: "2026-03"
   fin: "2026-07"
   duracion: Jornada completa
+  duracion_en: Full-time
   lugar: Almería
 
 - puesto: Becario D-UAL · Proyecto de Inteligencia Artificial
+  puesto_en: D-UAL fellow · Artificial Intelligence project
   entidad: Centro de Experiencias Michelin de Almería (CEMA)
+  entidad_en: Michelin Experience Centre Almería (CEMA)
   fin: "2025"
   lugar: Almería

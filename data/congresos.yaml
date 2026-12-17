@@ -18,6 +18,9 @@
 #  url           (opcional) Web del evento o de la presentación.
 #  foto          (opcional) Nombre de una foto de la carpeta fotos/,
 #                p. ej. ucami-2025.jpg
+#
+#  Inglés: cualquier campo de texto admite su versión en inglés con el sufijo
+#  _en (p. ej. titulo_en). Si falta, la web en inglés usa el texto en español.
 # =============================================================================
 
 - evento: International Symposium on Ambient Intelligence (ISAmI 2026)
@@ -25,6 +28,7 @@
   autores: A. De Toro-Castro, M. Lupión, V. González-Ruiz, J.F. Sanjuan, P.M. Ortigosa
   fecha: "2026-10-21"
   lugar: Nápoles, Italia
+  lugar_en: Naples, Italy
   tipo: Comunicación
   ambito: internacional
 
@@ -33,31 +37,55 @@
   autores: A. De Toro-Castro, M. Lupión, V. González-Ruiz, J.F. Sanjuan, P.M. Ortigosa
   fecha: "2026-10-14"
   lugar: Montreal, Canadá
+  lugar_en: Montreal, Canada
   tipo: Comunicación
   ambito: internacional
   premio: Best Paper Award
+
+- evento: 18th International Conference on Education and New Learning Technologies (EDULEARN26)
+  titulo: "NotebookLM vs. Gemini Gems: Strengths and Weaknesses in Personalized Educational Content Creation"
+  autores: J.F. Sanjuan, M. Lupión, A. De Toro-Castro, P.M. Ortigosa, N.C. Cruz, V. González-Ruiz, J.M. García-Donaire, J.L. Redondo, L.G. Casado
+  fecha: "2026-06-29"
+  lugar: Palma, España
+  lugar_en: Palma, Spain
+  tipo: Comunicación
+  ambito: internacional
+
+- evento: 18th International Conference on Education and New Learning Technologies (EDULEARN26)
+  titulo: "Prompt Engineering in the Classroom: Configuring Expert Roles for 24/7 Personalized Tutoring"
+  autores: J.F. Sanjuan, M. Lupión, A. De Toro-Castro, P.M. Ortigosa, N.C. Cruz, V. González-Ruiz, J.M. García-Donaire, J.L. Redondo, L.G. Casado
+  fecha: "2026-06-29"
+  lugar: Palma, España
+  lugar_en: Palma, Spain
+  tipo: Comunicación
+  ambito: internacional
 
 - evento: International Conference on Computational and Mathematical Methods in Science and Engineering (CMMSE 2026)
   titulo: A Memory-Efficient Fine-Tuning Approach for Text-Guided Generative Image Editing Pipelines
   autores: A. De Toro-Castro, M. Lupión, V. González-Ruiz, J.F. Sanjuan, P.M. Ortigosa
   fecha: "2026-07-02"
   lugar: Rota, España
+  lugar_en: Rota, Spain
   tipo: Comunicación
   ambito: internacional
 
 - evento: XXXVI Jornadas de la Sociedad de Arquitectura y Tecnología de Computadores (SARTECO 2026)
+  evento_en: XXXVI Conference of the Spanish Society of Computer Architecture and Technology (SARTECO 2026)
   titulo: Framework paralelo para carga y aumento de datos durante el entrenamiento de modelos de deep learning
   autores: A. De Toro-Castro, M. Lupión, V. González-Ruiz, J.F. Sanjuan, P.M. Ortigosa
   fecha: "2026-06-17"
   lugar: Madrid, España
+  lugar_en: Madrid, Spain
   tipo: Comunicación
   ambito: nacional
 
 - evento: XXXVI Jornadas de la Sociedad de Arquitectura y Tecnología de Computadores (SARTECO 2026)
+  evento_en: XXXVI Conference of the Spanish Society of Computer Architecture and Technology (SARTECO 2026)
   titulo: Aumento adaptativo paralelo de imágenes sintéticas para la estimación de pose humana en el espectro térmico
   autores: A. De Toro-Castro, M. Lupión, J.F. Sanjuan, V. González-Ruiz, P.M. Ortigosa
   fecha: "2026-06-17"
   lugar: Madrid, España
+  lugar_en: Madrid, Spain
   tipo: Comunicación
   ambito: nacional
 
@@ -66,6 +94,7 @@
   autores: A. De Toro-Castro, M. Lupión, F. Cruciani, V. González-Ruiz, J.F. Sanjuan, P.M. Ortigosa
   fecha: "2025-11-26"
   lugar: Florencia, Italia
+  lugar_en: Florence, Italy
   tipo: Comunicación
   ambito: internacional
   premio: Best Paper Award
@@ -75,6 +104,7 @@
   autores: M. Lupión, A. De Toro-Castro, J.F. Sanjuan, V. González-Ruiz, P.M. Ortigosa
   fecha: "2025-07-07"
   lugar: Rota, España
+  lugar_en: Rota, Spain
   tipo: Comunicación
   ambito: internacional
 
@@ -83,5 +113,6 @@
   autores: A. De Toro-Castro, M. Lupión, V. González-Ruiz, J.F. Sanjuan, P.M. Ortigosa
   fecha: "2025-06-25"
   lugar: Lille, Francia
+  lugar_en: Lille, France
   tipo: Comunicación
   ambito: internacional

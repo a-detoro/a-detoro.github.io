@@ -18,12 +18,31 @@
 #  url          (opcional) Otro enlace (arXiv, web del congreso, código...).
 #  indicios     (opcional) Indicios de calidad, p. ej. "JCR (2025) = 2.7 (Q2)".
 #  premio       (opcional) Premio recibido por el trabajo.
+#
+#  Inglés: cualquier campo de texto admite su versión en inglés con el sufijo
+#  _en (p. ej. titulo_en). Si falta, la web en inglés usa el texto en español.
 # =============================================================================
+
+- titulo: "NotebookLM vs. Gemini Gems: Strengths and Weaknesses in Personalized Educational Content Creation"
+  autores: J.F. Sanjuan, M. Lupión, A. De Toro-Castro, P.M. Ortigosa, N.C. Cruz, V. González-Ruiz, J.M. García-Donaire, J.L. Redondo, L.G. Casado
+  tipo: congreso
+  publicacion: Proceedings of the 18th International Conference on Education and New Learning Technologies (EDULEARN26)
+  serie: IATED
+  anio: 2026
+  doi: 10.21125/edulearn.2026.1016
+
+- titulo: "Prompt Engineering in the Classroom: Configuring Expert Roles for 24/7 Personalized Tutoring"
+  autores: J.F. Sanjuan, M. Lupión, A. De Toro-Castro, P.M. Ortigosa, N.C. Cruz, V. González-Ruiz, J.M. García-Donaire, J.L. Redondo, L.G. Casado
+  tipo: congreso
+  publicacion: Proceedings of the 18th International Conference on Education and New Learning Technologies (EDULEARN26)
+  serie: IATED
+  anio: 2026
+  doi: 10.21125/edulearn.2026.0860
 
 - titulo: A parallel framework for data input pipelines and online data augmentation in deep learning
   autores: A. De Toro-Castro, M. Lupión, V. González-Ruiz, J.F. Sanjuan, P.M. Ortigosa
   tipo: revista
-  publicacion: The Journal of Supercomputing, 82, 389
+  publicacion: The Journal of Supercomputing, 82(7), 389
   anio: 2026
   doi: 10.1007/s11227-026-08543-0
   indicios: JCR (2025) = 3.5 (Q2)
@@ -40,7 +59,7 @@
 - titulo: Smart Home control through Sign Language Recognition
   autores: A. De Toro-Castro, M. Lupión, V. González-Ruiz, J.F. Sanjuan, P.M. Ortigosa
   tipo: congreso
-  publicacion: Proceedings of the 16th International Symposium on Ambient Intelligence (ISAmI 2025)
+  publicacion: Proceedings of the 16th International Symposium on Ambient Intelligence (ISAmI 2025), pp. 52–61
   serie: Springer LNNS
   anio: 2025
   doi: 10.1007/978-3-032-14138-5_6

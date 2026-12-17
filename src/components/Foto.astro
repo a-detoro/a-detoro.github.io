@@ -7,6 +7,7 @@
  */
 import { Image, getImage, inferRemoteSize } from 'astro:assets';
 import { buscarFoto } from '../lib/fotos';
+import { idiomaDeUrl, t } from '../lib/i18n';
 
 interface Props {
   nombre: string;
@@ -35,6 +36,7 @@ const {
   opcional = false,
 } = Astro.props;
 
+const ampliar = t(idiomaDeUrl(Astro.url)).ui.ampliar;
 const remota = /^https?:\/\//i.test(nombre);
 let src: any;
 let ancho = 0;
@@ -68,7 +70,7 @@ const anchos = [360, 640, 960, 1280].filter((w) => w < ancho).concat(Math.min(an
       class:list={['photo', { 'photo--natural': natural }, className]}
       data-lightbox={grupo}
       data-caption={pie}
-      aria-label={pie ? `Ampliar foto: ${pie}` : 'Ampliar foto'}
+      aria-label={pie ? `${ampliar}: ${pie}` : ampliar}
     >
       <Image
         src={src}

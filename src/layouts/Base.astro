@@ -2,17 +2,36 @@
 import '@fontsource-variable/inter';
 import '../styles/global.css';
 import Icon from '../components/Icon.astro';
-import { sitio, perfil } from '../lib/data';
+import { getImage } from 'astro:assets';
+import { datos } from '../lib/data';
+import { buscarFoto } from '../lib/fotos';
+import { IDIOMAS, RUTA, t, type Idioma } from '../lib/i18n';
 
+type Enlace = { id: string; titulo: string };
+type Grupo = { grupo: string; titulo: string; hijos: Enlace[] };
 interface Props {
-  nav: { id: string; titulo: string }[];
+  /** Menú superior: enlaces sueltos y grupos con submenú. */
+  menu: (Enlace | Grupo)[];
+  lang: Idioma;
 }
-const { nav } = Astro.props;
+const { menu, lang } = Astro.props;
+const T = t(lang);
+const { sitio, perfil } = datos(lang);
+const otro: Idioma = lang === 'es' ? 'en' : 'es';
 
 const site = Astro.site;
 const canonical = site ? new URL(Astro.url.pathname, site).href : undefined;
-const imagenRel = sitio.imagen_og || perfil.foto;
-const imagen = imagenRel && site ? new URL(imagenRel, site).href : undefined;
+
+// Imagen al compartir en redes: imagen_og (archivo de fotos/ o ruta de public/)
+// o, si falta, la foto del perfil. Se recorta a 1200 px de ancho.
+const ogNombre = sitio.imagen_og || perfil.foto;
+let imagen: string | undefined;
+if (ogNombre && site) {
+  const ruta = ogNombre.startsWith('/')
+    ? ogNombre
+    : (await getImage({ src: buscarFoto(ogNombre, 'data/sitio.yaml'), width: 1200, format: 'jpg', quality: 82 })).src;
+  imagen = new URL(ruta, site).href;
+}
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -20,6 +39,9 @@ const jsonLd = {
   name: perfil.nombre,
   jobTitle: perfil.cargo,
   affiliation: { '@type': 'CollegeOrUniversity', name: perfil.afiliacion },
+  ...(perfil.grupo && {
+    memberOf: { '@type': 'Organization', name: perfil.grupo, ...(perfil.grupo_url && { url: perfil.grupo_url }) },
+  }),
   ...(perfil.ubicacion && { address: perfil.ubicacion }),
   ...(perfil.email && { email: `mailto:${perfil.email}` }),
   ...(canonical && { url: canonical }),
@@ -29,23 +51,29 @@ const jsonLd = {
 };
 ---
 <!doctype html>
-<html lang={sitio.idioma}>
+<html lang={lang} data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{sitio.titulo}</title>
     <meta name="description" content={sitio.descripcion} />
     <meta name="author" content={perfil.nombre} />
-    <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#0b0b0c" />
+    <meta name="color-scheme" content="dark light" />
+    <meta name="theme-color" content="#0b0b0c" data-theme-color />
     {canonical && <link rel="canonical" href={canonical} />}
+    {
+      site &&
+        IDIOMAS.map((l) => <link rel="alternate" hreflang={l} href={new URL(RUTA[l], site).href} />)
+    }
+    {site && <link rel="alternate" hreflang="x-default" href={new URL(RUTA.es, site).href} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 
     <!-- Open Graph / redes sociales -->
     <meta property="og:type" content="profile" />
     <meta property="og:title" content={sitio.titulo} />
     <meta property="og:description" content={sitio.descripcion} />
-    <meta property="og:locale" content={sitio.idioma === 'es' ? 'es_ES' : 'en_US'} />
+    <meta property="og:locale" content={T.og} />
+    <meta property="og:locale:alternate" content={t(otro).og} />
     {canonical && <meta property="og:url" content={canonical} />}
     {imagen && <meta property="og:image" content={imagen} />}
     <meta name="twitter:card" content={imagen ? 'summary_large_image' : 'summary'} />
@@ -54,28 +82,87 @@ const jsonLd = {
     {imagen && <meta name="twitter:image" content={imagen} />}
 
     <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
-    <!-- Activa las animaciones solo si hay JavaScript (sin JS todo se ve igual, sin animar). -->
-    <script is:inline>document.documentElement.classList.add('js');</script>
+    <!--
+      Antes de pintar nada: activa las animaciones (solo con JavaScript) y
+      aplica el tema guardado. Por defecto, oscuro.
+    -->
+    <script is:inline>
+      (function () {
+        var d = document.documentElement;
+        d.classList.add('js');
+        var tema = 'dark';
+        try {
+          tema = localStorage.getItem('tema') || 'dark';
+        } catch (e) {}
+        d.dataset.theme = tema === 'light' ? 'light' : 'dark';
+      })();
+    </script>
   </head>
   <body>
-    <a class="skip" href="#contenido">Saltar al contenido</a>
+    <a class="skip" href="#contenido">{T.ui.saltar}</a>
 
     <header class="topbar" data-topbar>
       <div class="container topbar__inner">
         <a class="topbar__brand" href="#inicio">
           <span class="accent">{perfil.nombre.charAt(0)}</span>{perfil.nombre.slice(1)}
         </a>
-        <button class="topbar__toggle" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú" data-menu-toggle>
-          <Icon name="menu" size={24} class="icon-open" />
-          <Icon name="cerrar" size={24} class="icon-close" />
-        </button>
-        <nav id="menu" class="topbar__nav" aria-label="Secciones">
-          <ul>
-            {nav.map((n) => (
-              <li><a href={`#${n.id}`} data-nav={n.id}>{n.titulo}</a></li>
-            ))}
+        <nav id="menu" class="topbar__nav" aria-label={T.ui.secciones}>
+          <ul class="menu">
+            {menu.map((m) =>
+              'hijos' in m ? (
+                <li class="menu__group" data-group>
+                  <button class="menu__trigger" type="button" aria-expanded="false" aria-controls={`sub-${m.grupo}`} data-group-trigger>
+                    {m.titulo}
+                    <Icon name="chevron" size={14} class="menu__chevron" />
+                  </button>
+                  <ul class="menu__sub" id={`sub-${m.grupo}`}>
+                    {m.hijos.map((h) => (
+                      <li>
+                        <a href={`#${h.id}`} data-nav={h.id}>{h.titulo}</a>
+                      </li>
+                    ))}
+                  </ul>
+                </li>
+              ) : (
+                <li>
+                  <a class="menu__link" href={`#${m.id}`} data-nav={m.id}>{m.titulo}</a>
+                </li>
+              ),
+            )}
           </ul>
         </nav>
+        <div class="topbar__tools">
+          <a class="tool tool--lang" href={RUTA[otro]} hreflang={otro} lang={otro} title={T.ui.cambiarIdioma} aria-label={T.ui.cambiarIdioma} data-lang-link>
+            {otro.toUpperCase()}
+          </a>
+          <button
+            class="tool"
+            type="button"
+            data-theme-toggle
+            data-label-light={T.ui.temaClaro}
+            data-label-dark={T.ui.temaOscuro}
+            aria-label={T.ui.temaClaro}
+            title={T.ui.temaClaro}
+          >
+            <Icon name="sol" size={18} class="icon-sun" />
+            <Icon name="luna" size={18} class="icon-moon" />
+          </button>
+{menu.length > 0 && (
+          <button
+            class="topbar__toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="menu"
+            aria-label={T.ui.abrirMenu}
+            data-label-open={T.ui.abrirMenu}
+            data-label-close={T.ui.cerrarMenu}
+            data-menu-toggle
+          >
+            <Icon name="menu" size={24} class="icon-open" />
+            <Icon name="cerrar" size={24} class="icon-close" />
+          </button>
+          )}
+        </div>
       </div>
     </header>
 
@@ -89,29 +176,29 @@ const jsonLd = {
           <span class="accent">{perfil.nombre.charAt(0)}</span>{perfil.nombre.slice(1)}
         </a>
         <span>
-          © {new Date().getFullYear()} · Actualizado el {new Date().toLocaleDateString('es-ES', { day: 'numeric', month: 'long', year: 'numeric' })}
+          © {new Date().getFullYear()} · {T.ui.actualizado} {new Date().toLocaleDateString(T.locale, { day: 'numeric', month: 'long', year: 'numeric' })}
         </span>
       </div>
     </footer>
 
-    <a class="to-top" href="#inicio" aria-label="Volver arriba" data-to-top>
+    <a class="to-top" href="#inicio" aria-label={T.ui.arriba} data-to-top>
       <Icon name="arriba" size={20} />
     </a>
 
     <!-- Visor de fotos (se abre al pulsar cualquier foto) -->
-    <dialog class="lightbox" aria-label="Visor de fotos" data-lb>
+    <dialog class="lightbox" aria-label={T.ui.visor} data-lb>
       <figure class="lightbox__figure">
         <img alt="" data-lb-img />
         <figcaption data-lb-caption></figcaption>
       </figure>
       <span class="lightbox__count" data-lb-count></span>
-      <button class="lightbox__btn lightbox__close" type="button" aria-label="Cerrar" data-lb-close>
+      <button class="lightbox__btn lightbox__close" type="button" aria-label={T.ui.cerrar} data-lb-close>
         <Icon name="cerrar" size={22} />
       </button>
-      <button class="lightbox__btn lightbox__prev" type="button" aria-label="Foto anterior" data-lb-prev>
+      <button class="lightbox__btn lightbox__prev" type="button" aria-label={T.ui.anterior} data-lb-prev>
         <Icon name="izquierda" size={22} />
       </button>
-      <button class="lightbox__btn lightbox__next" type="button" aria-label="Foto siguiente" data-lb-next>
+      <button class="lightbox__btn lightbox__next" type="button" aria-label={T.ui.siguiente} data-lb-next>
         <Icon name="punto" size={22} />
       </button>
     </dialog>
@@ -120,22 +207,84 @@ const jsonLd = {
       const root = document.documentElement;
       const topbar = document.querySelector<HTMLElement>('[data-topbar]')!;
       const toTop = document.querySelector<HTMLElement>('[data-to-top]')!;
-      const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]')!;
+      const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]'); // no existe si no hay menú (404)
       const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-nav]')];
       const sections = links
         .map((a) => document.getElementById(a.dataset.nav!))
         .filter((el): el is HTMLElement => el !== null);
 
+      /* ---------- submenús del menú superior (escritorio) */
+      const grupos = [...document.querySelectorAll<HTMLElement>('[data-group]')];
+      const cerrarGrupos = (salvo?: HTMLElement) =>
+        grupos.forEach((g) => {
+          if (g === salvo) return;
+          g.removeAttribute('data-open');
+          g.querySelector('[data-group-trigger]')!.setAttribute('aria-expanded', 'false');
+        });
+      grupos.forEach((g) => {
+        const btn = g.querySelector<HTMLButtonElement>('[data-group-trigger]')!;
+        btn.addEventListener('click', () => {
+          const abrir = !g.hasAttribute('data-open');
+          cerrarGrupos(g);
+          g.toggleAttribute('data-open', abrir);
+          btn.setAttribute('aria-expanded', String(abrir));
+        });
+        g.addEventListener('mouseleave', () => {
+          g.removeAttribute('data-open');
+          btn.setAttribute('aria-expanded', 'false');
+        });
+      });
+      document.addEventListener('click', (e) => {
+        if (!(e.target as HTMLElement).closest('[data-group]')) cerrarGrupos();
+      });
+
       /* ---------- menú móvil */
       const setMenu = (open: boolean) => {
         topbar.classList.toggle('is-open', open);
-        toggle.setAttribute('aria-expanded', String(open));
-        toggle.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+        toggle?.setAttribute('aria-expanded', String(open));
+        toggle?.setAttribute('aria-label', (open ? toggle.dataset.labelClose : toggle.dataset.labelOpen) ?? '');
         root.classList.toggle('no-scroll', open);
       };
-      toggle.addEventListener('click', () => setMenu(!topbar.classList.contains('is-open')));
-      links.forEach((a) => a.addEventListener('click', () => setMenu(false)));
-      document.addEventListener('keydown', (e) => e.key === 'Escape' && setMenu(false));
+      toggle?.addEventListener('click', () => setMenu(!topbar.classList.contains('is-open')));
+      links.forEach((a) =>
+        a.addEventListener('click', () => {
+          setMenu(false);
+          cerrarGrupos();
+          a.blur(); // si no, :focus-within mantendría abierto el desplegable
+        }),
+      );
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== 'Escape') return;
+        setMenu(false);
+        cerrarGrupos();
+      });
+
+      /* ---------- tema claro / oscuro (se recuerda en este navegador) */
+      const temaBtn = document.querySelector<HTMLButtonElement>('[data-theme-toggle]')!;
+      const temaColor = document.querySelector<HTMLMetaElement>('[data-theme-color]');
+      const pintarTema = () => {
+        const claro = root.dataset.theme === 'light';
+        const label = (claro ? temaBtn.dataset.labelDark : temaBtn.dataset.labelLight) ?? '';
+        temaBtn.setAttribute('aria-label', label);
+        temaBtn.title = label;
+        temaColor?.setAttribute('content', claro ? '#f6f5f2' : '#0b0b0c');
+      };
+      temaBtn.addEventListener('click', () => {
+        root.classList.add('theme-anim');
+        root.dataset.theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+        try {
+          localStorage.setItem('tema', root.dataset.theme);
+        } catch {}
+        pintarTema();
+        setTimeout(() => root.classList.remove('theme-anim'), 500);
+      });
+      pintarTema();
+
+      /* ---------- cambiar de idioma conservando la sección en la que estás */
+      document.querySelector<HTMLAnchorElement>('[data-lang-link]')?.addEventListener('click', (e) => {
+        const a = e.currentTarget as HTMLAnchorElement;
+        if (location.hash) a.href = a.getAttribute('href')!.split('#')[0] + location.hash;
+      });
 
       /* ---------- barra superior, botón "arriba" y sección activa */
       let current = '';
@@ -154,6 +303,8 @@ const jsonLd = {
         if (id === current) return;
         current = id;
         links.forEach((a) => (a.dataset.nav === id ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
+        // El grupo que contiene la sección activa también se marca.
+        grupos.forEach((g) => g.classList.toggle('is-current', !!g.querySelector('[aria-current]')));
       }
       const onScroll = () => {
         if (!ticking) {
@@ -193,6 +344,34 @@ const jsonLd = {
         { rootMargin: '0px 0px -8% 0px', threshold: 0.08 },
       );
       document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
+
+      /* ---------- fondos de la portada que se van alternando */
+      const slides = document.querySelector<HTMLElement>('[data-slides]');
+      const imgs = slides ? [...slides.querySelectorAll<HTMLImageElement>('img')] : [];
+      if (slides && imgs.length > 1 && !reduce) {
+        const intervalo = Number(slides.dataset.intervalo) || 7000;
+        let actual = 0;
+        let visible = true;
+        const cargar = (img: HTMLImageElement) => {
+          if (!img.src && img.dataset.src) img.src = img.dataset.src;
+          return img.decode().catch(() => {});
+        };
+        // Solo se anima mientras la portada está en pantalla y la pestaña activa.
+        new IntersectionObserver(([e]) => (visible = e.isIntersecting)).observe(slides);
+        const siguiente = async () => {
+          const n = (actual + 1) % imgs.length;
+          if (visible && !document.hidden) {
+            await cargar(imgs[n]);
+            imgs[actual].classList.remove('is-active');
+            imgs[n].classList.add('is-active');
+            actual = n;
+            cargar(imgs[(n + 1) % imgs.length]); // precarga la próxima
+          }
+          setTimeout(siguiente, intervalo);
+        };
+        cargar(imgs[1]);
+        setTimeout(siguiente, intervalo);
+      }
 
       /* ---------- visor de fotos */
       const lb = document.querySelector<HTMLDialogElement>('[data-lb]')!;

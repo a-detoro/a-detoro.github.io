@@ -16,6 +16,9 @@
 #
 #  Para poner una foto dentro de un congreso, premio, puesto o titulación,
 #  usa el campo foto de esa entrada en su propio archivo (congresos.yaml...).
+#
+#  Inglés: cualquier campo de texto admite su versión en inglés con el sufijo
+#  _en (p. ej. titulo_en). Si falta, la web en inglés usa el texto en español.
 # =============================================================================
 
 []

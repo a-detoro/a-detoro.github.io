@@ -1,0 +1,685 @@
+---
+/**
+ * Página única, igual en todos los idiomas. No hace falta tocar este archivo
+ * para cambiar contenido: todo sale de los YAML de la carpeta /data. Las
+ * secciones sin datos se ocultan solas (y desaparecen también del menú).
+ */
+import Base from '../layouts/Base.astro';
+import Section from './Section.astro';
+import Icon from './Icon.astro';
+import ProfileLinks from './ProfileLinks.astro';
+import Foto from './Foto.astro';
+import Logo from './Logo.astro';
+import { getImage } from 'astro:assets';
+import { buscarFoto } from '../lib/fotos';
+import { imagenDeNoticia } from '../lib/remoto';
+import { datos } from '../lib/data';
+import { t, traducirValor, type Idioma } from '../lib/i18n';
+import { formatFecha as ff, formatPeriodo as fp, resaltarAutor, plural, parrafos } from '../lib/format';
+
+interface Props {
+  lang: Idioma;
+}
+const { lang } = Astro.props;
+const T = t(lang);
+const { galeria, prensa, perfil, publicaciones, congresos, premios, docencia, experiencia, formacion, cursos, proyectos } =
+  datos(lang);
+const formatFecha = (v?: string) => ff(v, lang);
+const formatPeriodo = (a?: string, b?: string) => fp(a, b, lang);
+const tv = (v?: string) => traducirValor(lang, v);
+const horas = (n: number) => plural(n, T.hora[0], T.hora[1]);
+
+const hayContacto = Boolean(perfil.email) || perfil.perfiles.length > 0;
+const bio = parrafos(perfil.bio);
+
+const secciones = [
+  { id: 'sobre-mi', visible: bio.length > 0 || perfil.idiomas.length > 0 },
+  { id: 'investigacion', visible: perfil.lineas_investigacion.length > 0 },
+  { id: 'publicaciones', visible: publicaciones.length > 0 },
+  { id: 'congresos', visible: congresos.length > 0 },
+  { id: 'proyectos', visible: proyectos.length > 0 },
+  { id: 'experiencia', visible: experiencia.length > 0 },
+  { id: 'formacion', visible: formacion.length > 0 || cursos.length > 0 },
+  { id: 'docencia', visible: docencia.length > 0 },
+  { id: 'premios', visible: premios.length > 0 },
+  { id: 'prensa', visible: prensa.length > 0 },
+  { id: 'galeria', visible: galeria.length > 0 },
+  { id: 'contacto', visible: hayContacto },
+].map((s) => ({ ...s, titulo: T.nav[s.id as keyof typeof T.nav] }));
+const visibles = secciones.filter((s) => s.visible);
+
+// Menú superior: secciones agrupadas por afinidad. Un grupo con una sola
+// sección visible se muestra como enlace directo; sin ninguna, desaparece.
+const GRUPOS: { id: keyof typeof T.grupos; hijos: string[] }[] = [
+  { id: 'investigacion', hijos: ['investigacion', 'publicaciones', 'congresos', 'proyectos'] },
+  { id: 'trayectoria', hijos: ['experiencia', 'formacion', 'docencia'] },
+  { id: 'reconocimientos', hijos: ['premios', 'prensa', 'galeria'] },
+];
+const esVisible = (id: string) => visibles.some((s) => s.id === id);
+const menu = [
+  ...(esVisible('sobre-mi') ? [{ id: 'sobre-mi', titulo: T.nav['sobre-mi'] }] : []),
+  ...GRUPOS.map((g) => ({
+    grupo: g.id,
+    titulo: T.grupos[g.id],
+    hijos: g.hijos.filter(esVisible).map((id) => ({ id, titulo: T.sub[id] })),
+  }))
+    .filter((g) => g.hijos.length > 0)
+    .map((g) => (g.hijos.length === 1 ? { id: g.hijos[0].id, titulo: g.hijos[0].titulo } : g)),
+  ...(esVisible('contacto') ? [{ id: 'contacto', titulo: T.nav.contacto }] : []),
+];
+const v = Object.fromEntries(secciones.map((s) => [s.id, s.visible]));
+const alt = Object.fromEntries(visibles.map((s, i) => [s.id, i % 2 === 0]));
+
+// Nombre en dos líneas: la primera palabra sólida y el resto en contorno.
+const [nombre1, ...resto] = perfil.nombre.split(' ');
+const nombre2 = resto.join(' ');
+
+// Cifras: solo se muestran las mayores que cero.
+const nPremios = premios.filter((p) => p.tipo === 'premio').length;
+const cifras = [
+  { n: publicaciones.length, txt: T.cifras.publicaciones },
+  { n: congresos.length, txt: T.cifras.comunicaciones },
+  { n: nPremios, txt: T.cifras.premios },
+].filter((c) => c.n > 0);
+
+// Publicaciones agrupadas por año, como en un listado de CV.
+const anios = [...new Set(publicaciones.map((p) => p.anio))];
+const TIPO_PUB = T.tipoPub;
+const ESTADO = T.estado;
+const autor = perfil.autor_destacado;
+
+// Prensa: si una noticia no indica foto, se usa la imagen de la propia noticia.
+// Con "foto: no" se muestra sin imagen.
+const prensaFotos = await Promise.all(
+  prensa.map(async (n) => {
+    if (n.foto && /^(no|ninguna|false)$/i.test(n.foto)) return undefined;
+    if (n.foto) return n.foto;
+    return n.url ? imagenDeNoticia(n.url) : undefined;
+  }),
+);
+
+// Imágenes de fondo de la portada (opcional). Con varias, se alternan con un
+// fundido; solo la primera se carga al entrar, el resto cuando les toca.
+const fondos = await Promise.all(
+  perfil.fondo.map(async (nombre) => {
+    const img = buscarFoto(nombre, 'data/perfil.yaml');
+    return (await getImage({ src: img, width: Math.min(img.width, 2000), format: 'webp', quality: 70 })).src;
+  }),
+);
+const fondoSegundos = Math.max(3, perfil.fondo_segundos ?? 7);
+const esActual = (fin?: string) => Boolean(fin && /^actual/i.test(fin));
+---
+
+<Base menu={menu} lang={lang}>
+  <!-- ============================================================ HERO -->
+  <section id="inicio" class:list={['hero', { 'hero--fondo': fondos.length > 0, 'hero--foto': perfil.foto }]}>
+    <div class="hero__bg" aria-hidden="true">
+      {
+        fondos.length > 0 && (
+          <div class="hero__slides" data-slides data-intervalo={fondoSegundos * 1000} style={`--slide:${fondoSegundos}s`}>
+            {fondos.map((src, i) =>
+              i === 0 ? (
+                <img class="hero__bg-img is-active" src={src} alt="" fetchpriority="high" decoding="async" />
+              ) : (
+                <img class="hero__bg-img" data-src={src} alt="" decoding="async" />
+              ),
+            )}
+          </div>
+        )
+      }
+    </div>
+    <div class="container hero__inner">
+      <div class="hero__text">
+        <p class="eyebrow hero__in" style="--d:100ms">{perfil.cargo}</p>
+        <h1 class="hero__name">
+          <span class="hero__in" style="--d:200ms">{nombre1}</span>
+          {nombre2 && <span class="hero__outline hero__in" style="--d:320ms">{nombre2}</span>}
+        </h1>
+        <p class="hero__sub hero__in" style="--d:440ms">
+          {perfil.afiliacion}
+          {perfil.grupo && (
+            <>
+              {' · '}
+              {perfil.grupo_url ? (
+                <a class="hero__group" href={perfil.grupo_url} target="_blank" rel="noopener">
+                  {perfil.grupo}
+                </a>
+              ) : (
+                perfil.grupo
+              )}
+            </>
+          )}
+          {perfil.ubicacion && <> · {perfil.ubicacion}</>}
+        </p>
+        <div class="hero__actions hero__in" style="--d:560ms">
+          {
+            visibles[0] && (
+              <a class="btn btn--primary" href={`#${visibles[0].id}`}>
+                <Icon name="abajo" size={16} />
+                {T.btn.descubreme}
+              </a>
+            )
+          }
+          {hayContacto && <a class="btn btn--ghost" href="#contacto">{T.btn.contacto}</a>}
+        </div>
+        <div class="hero__in" style="--d:680ms">
+          <ProfileLinks email />
+        </div>
+      </div>
+      {
+        perfil.foto && (
+          <div class="hero__portrait hero__in" style="--d:250ms">
+            <Foto
+              nombre={perfil.foto}
+              origen="data/perfil.yaml"
+              alt={T.ui.fotoDe(perfil.nombre)}
+              grupo="perfil"
+              sizes="(min-width: 980px) 340px, (min-width: 720px) 260px, 150px"
+            />
+          </div>
+        )
+      }
+    </div>
+    {
+      perfil.destacado && (
+        <a class="hero__badge hero__in" style="--d:800ms" href={perfil.destacado.enlace || undefined}>
+          <Icon name="premio" size={16} />
+          {perfil.destacado.texto}
+        </a>
+      )
+    }
+  </section>
+
+  <!-- ======================================================== SOBRE MÍ -->
+  {
+    v['sobre-mi'] && (
+      <Section id="sobre-mi" eyebrow={T.nav['sobre-mi']} titulo={T.sec.conociendo(nombre1)} alt={alt['sobre-mi']}>
+        <div class:list={['about', { 'about--photo': perfil.foto_sobre_mi }]}>
+          {perfil.foto_sobre_mi && (
+            <figure class="about__photo" data-reveal>
+              <Foto
+                nombre={perfil.foto_sobre_mi}
+                origen="data/perfil.yaml"
+                alt={T.ui.fotoDe(perfil.nombre)}
+                grupo="perfil"
+                sizes="(min-width: 880px) 460px, 100vw"
+              />
+            </figure>
+          )}
+          <div class="about__text" data-reveal style="--d:120ms">
+            {bio.map((p) => (
+              <p>{p}</p>
+            ))}
+            {perfil.idiomas.length > 0 && (
+              <p class="about__langs">
+                {perfil.idiomas.map((i) => (
+                  <span class="pill">
+                    {i.idioma}
+                    {i.nivel && <span class="muted"> · {i.nivel}</span>}
+                  </span>
+                ))}
+              </p>
+            )}
+            {perfil.grupo && (perfil.grupo_descripcion || perfil.grupo_url) && (
+              <div class="group-card">
+                <p class="award__meta">
+                  <span>{T.grupo}</span>
+                </p>
+                <h3>{perfil.grupo}</h3>
+                {perfil.grupo_descripcion && <p class="small">{perfil.grupo_descripcion}</p>}
+                {perfil.grupo_url && (
+                  <a class="project__link" href={perfil.grupo_url} target="_blank" rel="noopener">
+                    {T.webGrupo} <Icon name="externo" size={14} />
+                  </a>
+                )}
+              </div>
+            )}
+            {cifras.length > 0 && (
+              <ul class="stats">
+                {cifras.map((c) => (
+                  <li>
+                    <strong data-count={c.n}>{c.n}</strong>
+                    <span>{c.n === 1 ? c.txt[0] : c.txt[1]}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </div>
+      </Section>
+    )
+  }
+
+  <!-- =================================================== INVESTIGACIÓN -->
+  {
+    v.investigacion && (
+      <Section id="investigacion" eyebrow={T.nav.investigacion} titulo={T.sec.lineas} alt={alt.investigacion}>
+        <ol class="lines">
+          {perfil.lineas_investigacion.map((l, i) => (
+            <li class="card line" data-reveal style={`--d:${(i % 3) * 80}ms`}>
+              <span class="line__num">{String(i + 1).padStart(2, '0')}</span>
+              <h3>{l.titulo}</h3>
+              {l.descripcion && <p>{l.descripcion}</p>}
+            </li>
+          ))}
+        </ol>
+      </Section>
+    )
+  }
+
+  <!-- =================================================== PUBLICACIONES -->
+  {
+    v.publicaciones && (
+      <Section id="publicaciones" eyebrow={T.nav.publicaciones} titulo={T.sec.produccion} alt={alt.publicaciones}>
+        {anios.map((anio) => (
+          <div class="year-group">
+            <h3 class="year-group__title" data-reveal>{anio}</h3>
+            <ol class="pubs">
+              {publicaciones
+                .filter((p) => p.anio === anio)
+                .map((p) => {
+                  const enlace = p.doi ? `https://doi.org/${p.doi}` : p.url || p.pdf;
+                  return (
+                    <li class="card pub" data-reveal>
+                      <div class="pub__meta">
+                        <span class="pill">{TIPO_PUB[p.tipo]}</span>
+                        {p.estado && ESTADO[p.estado] && <span class="pill pill--outline">{ESTADO[p.estado]}</span>}
+                        {p.premio && (
+                          <span class="pill pill--accent">
+                            <Icon name="premio" size={13} />
+                            {p.premio}
+                          </span>
+                        )}
+                      </div>
+                      <h4 class="pub__title">
+                        {enlace ? (
+                          <a href={enlace} target="_blank" rel="noopener">
+                            {p.titulo}
+                          </a>
+                        ) : (
+                          p.titulo
+                        )}
+                      </h4>
+                      <p class="pub__authors" set:html={resaltarAutor(p.autores, autor)} />
+                      <p class="pub__venue">
+                        <em>{p.publicacion}</em>
+                        {p.serie && <> · {p.serie}</>}
+                      </p>
+                      {(p.indicios || p.doi || p.pdf) && (
+                        <div class="pub__foot">
+                          {p.indicios && <span class="pub__metric">{p.indicios}</span>}
+                          {p.doi && (
+                            <a href={`https://doi.org/${p.doi}`} target="_blank" rel="noopener">
+                              DOI <Icon name="externo" size={13} />
+                            </a>
+                          )}
+                          {p.pdf && (
+                            <a href={p.pdf} target="_blank" rel="noopener">
+                              PDF <Icon name="externo" size={13} />
+                            </a>
+                          )}
+                        </div>
+                      )}
+                    </li>
+                  );
+                })}
+            </ol>
+          </div>
+        ))}
+      </Section>
+    )
+  }
+
+  <!-- ======================================================= CONGRESOS -->
+  {
+    v.congresos && (
+      <Section id="congresos" eyebrow={T.nav.congresos} titulo={T.sec.congresos} alt={alt.congresos}>
+        <ol class="timeline">
+          {congresos.map((c) => (
+            <li class="timeline__item" data-reveal>
+              <article class:list={['card', 'timeline__card', { 'has-photo': c.foto }]}>
+                <div class="timeline__content">
+                <div class="pub__meta">
+                  <span class="pill pill--accent">{formatFecha(c.fecha)}</span>
+                  {c.tipo && <span class="pill">{tv(c.tipo)}</span>}
+                  {c.ambito && <span class="pill">{T.ambito[c.ambito]}</span>}
+                  {c.estado === 'aceptado' && <span class="pill pill--outline">{T.aceptado}</span>}
+                </div>
+                <h3>{c.titulo ?? c.evento}</h3>
+                {c.titulo && <p class="timeline__sub">{c.url ? <a href={c.url} target="_blank" rel="noopener">{c.evento}</a> : c.evento}</p>}
+                {c.autores && <p class="small muted" set:html={resaltarAutor(c.autores, autor)} />}
+                {(c.lugar || c.premio) && (
+                  <ul class="facts">
+                    {c.lugar && (
+                      <li>
+                        <Icon name="pin" size={15} />
+                        {c.lugar}
+                      </li>
+                    )}
+                    {c.premio && (
+                      <li class="accent">
+                        <Icon name="premio" size={15} />
+                        {c.premio}
+                      </li>
+                    )}
+                  </ul>
+                )}
+                </div>
+                {c.foto && <Foto nombre={c.foto} origen="data/congresos.yaml" pie={c.titulo ?? c.evento} grupo="congresos" class="timeline__photo" />}
+              </article>
+            </li>
+          ))}
+        </ol>
+      </Section>
+    )
+  }
+
+  <!-- ======================================================= PROYECTOS -->
+  {
+    v.proyectos && (
+      <Section id="proyectos" eyebrow={T.nav.proyectos} titulo={T.nav.proyectos} alt={alt.proyectos}>
+        <ul class="projects">
+          {proyectos.map((p, i) => (
+            <li class:list={['card', 'project', { 'project--main': p.principal }]} data-reveal style={`--d:${(i % 3) * 80}ms`}>
+              {p.logo ? (
+                <Logo logo={p.logo} oscuro={p.logo_oscuro} alt={`Logo ${p.nombre}`} origen="data/proyectos.yaml" class="project__photo" />
+              ) : p.imagen && (
+                <Foto
+                  nombre={p.imagen}
+                  origen="data/proyectos.yaml"
+                  pie={p.nombre}
+                  grupo="proyectos"
+                  class="project__photo"
+                  sizes="(min-width: 1020px) 540px, 100vw"
+                  opcional
+                />
+              )}
+              <div class="project__body">
+                {(p.principal || p.rol || p.anio) && (
+                  <p class="award__meta">
+                    {p.principal && <span>{T.proyectoPrincipal}</span>}
+                    {[p.rol, p.anio].filter(Boolean).map((x) => (
+                      <span>{x}</span>
+                    ))}
+                  </p>
+                )}
+                <h3>{p.url ? <a href={p.url} target="_blank" rel="noopener">{p.nombre}</a> : p.nombre}</h3>
+                <p class="small">{p.descripcion}</p>
+                {p.tecnologias.length > 0 && (
+                  <p class="pub__meta">
+                    {p.tecnologias.map((x) => (
+                      <span class="pill">{x}</span>
+                    ))}
+                  </p>
+                )}
+                {p.url && (
+                  <a class="project__link" href={p.url} target="_blank" rel="noopener">
+                    {T.btn.verProyecto} <Icon name="externo" size={14} />
+                  </a>
+                )}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </Section>
+    )
+  }
+
+  <!-- ===================================================== EXPERIENCIA -->
+  {
+    v.experiencia && (
+      <Section id="experiencia" eyebrow={T.nav.experiencia} titulo={T.sec.experiencia} alt={alt.experiencia}>
+        <ol class="timeline">
+          {experiencia.map((e) => {
+            const periodo = formatPeriodo(e.inicio, e.fin);
+            return (
+              <li class:list={['timeline__item', { 'timeline__item--now': esActual(e.fin) }]} data-reveal>
+                <article class:list={['card', 'timeline__card', { 'has-photo': e.foto }]}>
+                  <div class="timeline__content">
+                  {periodo && (
+                    <div class="pub__meta">
+                      <span class="pill pill--accent">{periodo}</span>
+                    </div>
+                  )}
+                  <h3>{e.puesto}</h3>
+                  <p class="timeline__sub">{e.entidad}</p>
+                  {(e.lugar || e.duracion || e.descripcion) && (
+                    <ul class="facts">
+                      {e.lugar && (
+                        <li>
+                          <Icon name="pin" size={15} />
+                          {e.lugar}
+                        </li>
+                      )}
+                      {e.duracion && (
+                        <li>
+                          <Icon name="punto" size={15} />
+                          {e.duracion}
+                        </li>
+                      )}
+                    </ul>
+                  )}
+                  {e.descripcion && <p class="small">{e.descripcion}</p>}
+                  </div>
+                  {e.foto && <Foto nombre={e.foto} origen="data/experiencia.yaml" pie={e.puesto} grupo="experiencia" class="timeline__photo" />}
+                </article>
+              </li>
+            );
+          })}
+        </ol>
+      </Section>
+    )
+  }
+
+  <!-- ======================================================= FORMACIÓN -->
+  {
+    v.formacion && (
+      <Section id="formacion" eyebrow={T.nav.formacion} titulo={T.sec.trayectoria} alt={alt.formacion}>
+        {formacion.length > 0 && (
+          <ol class="timeline">
+            {formacion.map((f) => {
+              const periodo = esActual(f.fin)
+                ? f.inicio
+                  ? `${formatFecha(f.inicio)} – ${T.enCurso}`
+                  : T.enCurso
+                : formatPeriodo(f.inicio, f.fin);
+              return (
+                <li class:list={['timeline__item', { 'timeline__item--now': esActual(f.fin) }]} data-reveal>
+                  <article class:list={['card', 'timeline__card', { 'has-photo': f.foto }]}>
+                    <div class="timeline__content">
+                      {periodo && (
+                        <div class="pub__meta">
+                          <span class="pill pill--accent">{periodo}</span>
+                        </div>
+                      )}
+                      <h3>
+                        {f.titulo} <span class="muted">— {f.institucion}</span>
+                      </h3>
+                      {f.descripcion && <p class="small">{f.descripcion}</p>}
+                      {f.trabajo && (
+                        <p class="thesis">
+                          <span class="thesis__label">{tv(f.trabajo.tipo) ?? T.trabajoFin}</span>
+                          {f.trabajo.url ? (
+                            <a href={f.trabajo.url} target="_blank" rel="noopener">{f.trabajo.titulo}</a>
+                          ) : (
+                            <span>{f.trabajo.titulo}</span>
+                          )}
+                        </p>
+                      )}
+                      {(f.nota || f.distinciones.length > 0) && (
+                        <ul class="facts facts--stack">
+                          {f.nota && (
+                            <li>
+                              <Icon name="punto" size={15} />
+                              {f.nota}
+                            </li>
+                          )}
+                          {f.distinciones.map((d) => (
+                            <li>
+                              <Icon name="premio" size={15} class="accent" />
+                              {d}
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                    {f.foto && <Foto nombre={f.foto} origen="data/formacion.yaml" pie={f.titulo} grupo="formacion" class="timeline__photo" />}
+                  </article>
+                </li>
+              );
+            })}
+          </ol>
+        )}
+
+        {cursos.length > 0 && (
+          <>
+            <h3 class="subhead" data-reveal>{T.sec.cursos}</h3>
+            <ul class="courses">
+              {cursos.map((c, i) => (
+                <li class="card course" data-reveal style={`--d:${(i % 2) * 60}ms`}>
+                  <span class="course__name">{c.url ? <a href={c.url} target="_blank" rel="noopener">{c.nombre}</a> : c.nombre}</span>
+                  {(c.tipo || c.entidad || c.anio || c.horas !== undefined) && (
+                    <span class="small muted">
+                      {[tv(c.tipo), c.entidad, c.anio, c.horas !== undefined ? horas(c.horas) : undefined]
+                        .filter(Boolean)
+                        .join(' · ')}
+                    </span>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
+      </Section>
+    )
+  }
+
+  <!-- ======================================================== DOCENCIA -->
+  {
+    v.docencia && (
+      <Section id="docencia" eyebrow={T.nav.docencia} titulo={T.sec.docente} alt={alt.docencia}>
+        <ul class="rows">
+          {docencia.map((d) => (
+            <li class="card row" data-reveal>
+              <div>
+                <h3>{d.url ? <a href={d.url} target="_blank" rel="noopener">{d.asignatura}</a> : d.asignatura}</h3>
+                <p class="muted small">
+                  {d.titulacion}
+                  {d.tipo && <> · {tv(d.tipo)}</>}
+                </p>
+              </div>
+              <div class="row__side">
+                <span class="pill pill--accent">{d.curso}</span>
+                {d.horas !== undefined && <span class="small muted">{horas(d.horas)}</span>}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </Section>
+    )
+  }
+
+  <!-- ========================================================= PREMIOS -->
+  {
+    v.premios && (
+      <Section id="premios" eyebrow={T.sec.reconocimientos} titulo={T.sec.premios} alt={alt.premios}>
+        <ul class="awards">
+          {premios.map((p, i) => (
+            <li class="card award" data-reveal style={`--d:${(i % 2) * 80}ms`}>
+              {p.foto && <Foto nombre={p.foto} origen="data/premios.yaml" pie={p.nombre} grupo="premios" class="award__photo" />}
+              <p class="award__meta">
+                <span>{p.tipo === 'premio' ? T.premio : T.beca}</span>
+                {p.anio && <span>{p.anio}</span>}
+              </p>
+              <h3>{p.url ? <a href={p.url} target="_blank" rel="noopener">{p.nombre}</a> : p.nombre}</h3>
+              {p.entidad && <p class="muted">{p.entidad}</p>}
+              {p.descripcion && <p class="small">{p.descripcion}</p>}
+            </li>
+          ))}
+        </ul>
+      </Section>
+    )
+  }
+
+  <!-- ========================================================== PRENSA -->
+  {
+    v.prensa && (
+      <Section id="prensa" eyebrow={T.nav.prensa} titulo={T.sec.medios} alt={alt.prensa}>
+        <ul class="press">
+          {prensa.map((n, i) => (
+            <li class="card press__item" data-reveal style={`--d:${(i % 3) * 80}ms`}>
+              {prensaFotos[i] && (
+                <Foto
+                  nombre={prensaFotos[i]!}
+                  origen="data/prensa.yaml"
+                  pie={`${n.medio}: ${n.titulo}`}
+                  grupo="prensa"
+                  class="press__photo"
+                  sizes="(min-width: 1020px) 340px, (min-width: 720px) 50vw, 100vw"
+                  opcional
+                />
+              )}
+              <p class="award__meta">
+                <span>{n.medio}</span>
+                {n.fecha && <span>{formatFecha(n.fecha)}</span>}
+              </p>
+              <h3>
+                {n.url ? (
+                  <a href={n.url} target="_blank" rel="noopener">
+                    {n.titulo}
+                  </a>
+                ) : (
+                  n.titulo
+                )}
+              </h3>
+              {n.resumen && <p class="small muted">{n.resumen}</p>}
+              {n.url && (
+                <a class="project__link" href={n.url} target="_blank" rel="noopener" aria-hidden="true" tabindex="-1">
+                  {T.btn.leerNoticia} <Icon name="externo" size={14} />
+                </a>
+              )}
+            </li>
+          ))}
+        </ul>
+      </Section>
+    )
+  }
+
+  <!-- ========================================================= GALERÍA -->
+  {
+    v.galeria && (
+      <Section id="galeria" eyebrow={T.nav.galeria} titulo={T.sec.momentos} alt={alt.galeria}>
+        <ul class="gallery">
+          {galeria.map((g, i) => (
+            <li class="gallery__item" data-reveal style={`--d:${(i % 3) * 70}ms`}>
+              <Foto
+                nombre={g.foto}
+                origen="data/galeria.yaml"
+                pie={g.pie}
+                alt={g.alt}
+                grupo="galeria"
+                natural
+                sizes="(min-width: 1020px) 360px, (min-width: 640px) 50vw, 100vw"
+              />
+              {(g.pie || g.fecha || g.lugar) && (
+                <div class="gallery__caption">
+                  {g.pie && <p>{g.pie}</p>}
+                  {(g.fecha || g.lugar) && <span>{[formatFecha(g.fecha), g.lugar].filter(Boolean).join(' · ')}</span>}
+                </div>
+              )}
+            </li>
+          ))}
+        </ul>
+      </Section>
+    )
+  }
+
+  <!-- ======================================================== CONTACTO -->
+  {
+    v.contacto && (
+      <Section id="contacto" eyebrow={T.nav.contacto} titulo={T.sec.hablemos} intro={T.sec.hablemosIntro} alt={alt.contacto}>
+        <ProfileLinks email variant="cards" />
+      </Section>
+    )
+  }
+</Base>

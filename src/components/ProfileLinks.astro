@@ -1,7 +1,8 @@
 ---
 import Icon from './Icon.astro';
 import { NOMBRES_RED } from '../lib/icons';
-import { perfil } from '../lib/data';
+import { datos } from '../lib/data';
+import { idiomaDeUrl, t } from '../lib/i18n';
 
 interface Props {
   /** icons: fila de iconos redondos · cards: tarjetas con nombre y dirección. */
@@ -9,12 +10,15 @@ interface Props {
   email?: boolean;
 }
 const { variant = 'icons', email = false } = Astro.props;
+const lang = idiomaDeUrl(Astro.url);
+const { perfil } = datos(lang);
+const etiqueta = (red: string) => t(lang).redes[red] ?? NOMBRES_RED[red] ?? red;
 const enlaces = [
   ...(email && perfil.email ? [{ red: 'mail', url: `mailto:${perfil.email}`, nombre: 'Email', texto: perfil.email }] : []),
   ...perfil.perfiles.map((p) => ({
     red: p.red,
     url: p.url!,
-    nombre: NOMBRES_RED[p.red] ?? p.red,
+    nombre: p.nombre ?? etiqueta(p.red),
     texto: p.url!.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, ''),
   })),
 ];

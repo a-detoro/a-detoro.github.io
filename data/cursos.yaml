@@ -10,35 +10,38 @@
 #  anio      (opcional) Año.
 #  horas     (opcional) Duración en horas.
 #  url       (opcional) Enlace al certificado.
+#
+#  Inglés: cualquier campo de texto admite su versión en inglés con el sufijo
+#  _en (p. ej. titulo_en). Si falta, la web en inglés usa el texto en español.
 # =============================================================================
+[]
+# - nombre: "CCNAv7: Introducción a Redes"
+#   tipo: Curso
+#   entidad: Cisco Networking Academy
 
-- nombre: "CCNAv7: Introducción a Redes"
-  tipo: Curso
-  entidad: Cisco Networking Academy
+# - nombre: "CCNAv7: Switching, Routing and Wireless Essentials"
+#   tipo: Curso
+#   entidad: Cisco Networking Academy
 
-- nombre: "CCNAv7: Switching, Routing and Wireless Essentials"
-  tipo: Curso
-  entidad: Cisco Networking Academy
+# - nombre: "CCNAv7: Redes empresariales, Seguridad y Automatización"
+#   tipo: Curso
+#   entidad: Cisco Networking Academy
 
-- nombre: "CCNAv7: Redes empresariales, Seguridad y Automatización"
-  tipo: Curso
-  entidad: Cisco Networking Academy
+# - nombre: Network Security 25-26
+#   tipo: Curso
+#   entidad: Cisco Networking Academy
 
-- nombre: Network Security 25-26
-  tipo: Curso
-  entidad: Cisco Networking Academy
+# - nombre: Sistema Da Vinci para cirugía robótica asistida
+#   tipo: Seminario
 
-- nombre: Sistema Da Vinci para cirugía robótica asistida
-  tipo: Seminario
+# - nombre: Análisis de malware en documentos ofimáticos
+#   tipo: Seminario
 
-- nombre: Análisis de malware en documentos ofimáticos
-  tipo: Seminario
+# - nombre: Desarrollo de Apps Móviles
+#   tipo: Curso
 
-- nombre: Desarrollo de Apps Móviles
-  tipo: Curso
+# - nombre: Peripheral and Interfaces using Intel Simics
+#   tipo: Curso
 
-- nombre: Peripheral and Interfaces using Intel Simics
-  tipo: Curso
-
-- nombre: Formación Continua en Introducción al Uso de Inteligencia Artificial Generativa
-  tipo: Curso
+# - nombre: Formación Continua en Introducción al Uso de Inteligencia Artificial Generativa
+#   tipo: Curso

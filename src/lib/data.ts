@@ -8,6 +8,7 @@
  */
 import { load } from 'js-yaml';
 import { z } from 'astro/zod';
+import type { Idioma } from './i18n';
 
 import sitioRaw from '../../data/sitio.yaml?raw';
 import perfilRaw from '../../data/perfil.yaml?raw';
@@ -59,10 +60,14 @@ const Perfil = z.object({
   cargo: req,
   afiliacion: req,
   grupo: opt,
+  grupo_url: opt,
+  grupo_descripcion: opt,
   ubicacion: opt,
   foto: opt,
   foto_sobre_mi: opt,
-  fondo: opt,
+  /** Una imagen o una lista: con varias, la portada las va alternando. */
+  fondo: optList,
+  fondo_segundos: optNum,
   autor_destacado: opt,
   destacado: z
     .object({ texto: opt, enlace: opt })
@@ -79,7 +84,7 @@ const Perfil = z.object({
     .transform((l) => l ?? []),
   email: opt,
   perfiles: z
-    .array(z.object({ red: lower(z.string()), url: opt }))
+    .array(z.object({ red: lower(z.string()), url: opt, nombre: opt }))
     .nullish()
     .transform((l) => (l ?? []).filter((p) => p.url)),
 });
@@ -175,6 +180,11 @@ const Proyecto = z.object({
   rol: opt,
   url: opt,
   imagen: opt,
+  /** Logo en lugar de foto (se muestra entero, sin recortar). */
+  logo: opt,
+  /** Versión del logo para el tema oscuro (p. ej. con letras blancas). */
+  logo_oscuro: opt,
+  principal: z.preprocess((v) => v === true || /^(s[ií]|yes|true)$/i.test(String(v ?? '')), z.boolean()),
 });
 
 const Foto = z.object({
@@ -214,15 +224,36 @@ function formatIssues(file: string, err: z.ZodError, item?: unknown, index?: num
   return `\n\n✖ Error en data/${file}${donde}\n${lineas.join('\n')}\n`;
 }
 
-function parseObject<T extends z.ZodType>(raw: string, file: string, schema: T): z.output<T> {
-  const data = parseYaml(raw, file);
+/**
+ * Versión de un dato en un idioma. En inglés, cualquier campo "x_en" sustituye
+ * a "x" (si existe y no está vacío); en español los "_en" se ignoran.
+ */
+function localizar(v: unknown, lang: Idioma): unknown {
+  if (Array.isArray(v)) return v.map((x) => localizar(x, lang));
+  if (!v || typeof v !== 'object' || v instanceof Date) return v;
+  const obj = v as Record<string, unknown>;
+  const out: Record<string, unknown> = {};
+  for (const [k, val] of Object.entries(obj)) {
+    if (k.endsWith('_en')) {
+      const base = k.slice(0, -3);
+      if (lang === 'en' && !(base in obj) && val != null && val !== '') out[base] = localizar(val, lang);
+      continue;
+    }
+    const en = obj[`${k}_en`];
+    out[k] = localizar(lang === 'en' && en != null && en !== '' ? en : val, lang);
+  }
+  return out;
+}
+
+function parseObject<T extends z.ZodType>(raw: string, file: string, schema: T, lang: Idioma): z.output<T> {
+  const data = localizar(parseYaml(raw, file), lang);
   const r = schema.safeParse(data ?? {});
   if (!r.success) throw new Error(formatIssues(file, r.error));
   return r.data;
 }
 
-function parseList<T extends z.ZodType>(raw: string, file: string, schema: T): z.output<T>[] {
-  const data = parseYaml(raw, file) ?? [];
+function parseList<T extends z.ZodType>(raw: string, file: string, schema: T, lang: Idioma): z.output<T>[] {
+  const data = localizar(parseYaml(raw, file) ?? [], lang);
   if (!Array.isArray(data)) {
     throw new Error(`\n\n✖ data/${file}: debe ser una lista (cada entrada empieza con "- ").\n`);
   }
@@ -265,21 +296,33 @@ function sortDesc<T>(items: T[], key: (x: T) => string): T[] {
 
 /* --------------------------------------------------------------- export */
 
-export const sitio = parseObject(sitioRaw, 'sitio.yaml', Sitio);
-export const perfil = parseObject(perfilRaw, 'perfil.yaml', Perfil);
+function cargar(lang: Idioma) {
+  const sitio = parseObject(sitioRaw, 'sitio.yaml', Sitio, lang);
+  const perfil = parseObject(perfilRaw, 'perfil.yaml', Perfil, lang);
+  return {
+    sitio,
+    perfil,
+    publicaciones: sortDesc(parseList(publicacionesRaw, 'publicaciones.yaml', Publicacion, lang), (p) => dateKey(p.anio)),
+    congresos: sortDesc(parseList(congresosRaw, 'congresos.yaml', Congreso, lang), (c) => dateKey(c.fecha)),
+    premios: sortDesc(parseList(premiosRaw, 'premios.yaml', Premio, lang), (p) => dateKey(p.anio)),
+    docencia: sortDesc(parseList(docenciaRaw, 'docencia.yaml', Docencia, lang), (d) => dateKey(d.curso)),
+    experiencia: sortDesc(parseList(experienciaRaw, 'experiencia.yaml', Experiencia, lang), (e) => dateKey(e.fin ?? e.inicio)),
+    formacion: sortDesc(parseList(formacionRaw, 'formacion.yaml', Formacion, lang), (f) => dateKey(f.fin ?? f.inicio)),
+    cursos: sortDesc(parseList(cursosRaw, 'cursos.yaml', Curso, lang), (c) => dateKey(c.anio)),
+    prensa: sortDesc(parseList(prensaRaw, 'prensa.yaml', Noticia, lang), (n) => dateKey(n.fecha)),
+    galeria: sortDesc(parseList(galeriaRaw, 'galeria.yaml', Foto, lang), (g) => dateKey(g.fecha)),
+    proyectos: sortDesc(parseList(proyectosRaw, 'proyectos.yaml', Proyecto, lang), (p) => dateKey(p.anio)),
+  };
+}
 
-export const publicaciones = sortDesc(parseList(publicacionesRaw, 'publicaciones.yaml', Publicacion), (p) => dateKey(p.anio));
-export const congresos = sortDesc(parseList(congresosRaw, 'congresos.yaml', Congreso), (c) => dateKey(c.fecha));
-export const premios = sortDesc(parseList(premiosRaw, 'premios.yaml', Premio), (p) => dateKey(p.anio));
-export const docencia = sortDesc(parseList(docenciaRaw, 'docencia.yaml', Docencia), (d) => dateKey(d.curso));
-export const experiencia = sortDesc(parseList(experienciaRaw, 'experiencia.yaml', Experiencia), (e) =>
-  dateKey(e.fin ?? e.inicio),
-);
-export const formacion = sortDesc(parseList(formacionRaw, 'formacion.yaml', Formacion), (f) => dateKey(f.fin ?? f.inicio));
-export const cursos = sortDesc(parseList(cursosRaw, 'cursos.yaml', Curso), (c) => dateKey(c.anio));
-export const prensa = sortDesc(parseList(prensaRaw, 'prensa.yaml', Noticia), (n) => dateKey(n.fecha));
-export const galeria = sortDesc(parseList(galeriaRaw, 'galeria.yaml', Foto), (g) => dateKey(g.fecha));
-export const proyectos = sortDesc(parseList(proyectosRaw, 'proyectos.yaml', Proyecto), (p) => dateKey(p.anio));
+export type Datos = ReturnType<typeof cargar>;
+const cache = new Map<Idioma, Datos>();
 
-export type PublicacionT = (typeof publicaciones)[number];
-export type CongresoT = (typeof congresos)[number];
+/** Todo el contenido de la web en un idioma (los YAML se leen una vez por idioma). */
+export function datos(lang: Idioma = 'es'): Datos {
+  if (!cache.has(lang)) cache.set(lang, cargar(lang));
+  return cache.get(lang)!;
+}
+
+// Contenido en español (idioma por defecto), para quien no necesita idiomas.
+export const { sitio, perfil } = datos('es');

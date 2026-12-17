@@ -24,25 +24,43 @@
 #              - Sin imagen: foto: no
 #            Si la web del periódico falla, la tarjeta sale sin foto y la
 #            web se publica igual.
+#
+#  Inglés: añade resumen_en (o titulo_en) con la traducción. Lo normal es dejar
+#  el titular original, tal y como lo publicó el medio.
 # =============================================================================
 
-- titulo: Supercomputación – Algoritmos revoluciona el control del hogar inteligente con Lengua de Signos
-  medio: UAL Noticias
-  fecha: "2026-03-17"
-  url: https://news.ual.es/ciencia/supercomputacion-algoritmos-de-la-ual-revoluciona-el-control-del-hogar-inteligente-con-lengua-de-signos/
-  resumen: Presentación de Smart-LSE-UAL, el sistema de IA que permite controlar en tiempo real un hogar inteligente mediante la Lengua de Signos Española.
+# - titulo: Supercomputación – Algoritmos revoluciona el control del hogar inteligente con Lengua de Signos
+#   medio: UAL Noticias
+#   fecha: "2026-03-17"
+#   url: https://news.ual.es/ciencia/supercomputacion-algoritmos-de-la-ual-revoluciona-el-control-del-hogar-inteligente-con-lengua-de-signos/
+  
 
 - titulo: Supercomputación - Algoritmos de la UAL revoluciona el control del hogar inteligente con Lengua de Signos
   medio: Teleprensa
   fecha: "2026-03-17"
   url: https://www.teleprensa.com/almeria/almeria-sociedad/supercomputacion-algoritmos-ual-revoluciona-control-hogar-inteligente-lengua-signos/202603171816322370316.html
-
-- titulo: Innovador sistema de control del hogar inteligente en lengua de signos
-  medio: Noticias de Almería
-  fecha: "2026-03-17"
-  url: https://www.noticiasdealmeria.com/noticia/232794/almeria/innovador-sistema-de-control-del-hogar-inteligente-en-lengua-de-signos.html
+  resumen: Presentación de Smart-LSE-UAL, el sistema de IA que permite controlar en tiempo real un hogar inteligente mediante la Lengua de Signos Española.
+  resumen_en: Presentation of Smart-LSE-UAL, the AI system that allows a smart home to be controlled in real time using Spanish Sign Language.
 
 - titulo: Crean un sistema para que personas sordas se comuniquen con los dispositivos en lengua de signos
   medio: Novaciencia
   fecha: "2026-03-17"
   url: https://novaciencia.es/crean-un-sistema-para-que-personas-sordas-se-comuniquen-con-los-dispositivos-en-lengua-de-signos/
+  foto: https://novaciencia.es/wp-content/uploads/2026/03/sistema-lengua-signos-hogar-inteligente-ual.jpg
+  resumen: Crean un sistema para que personas sordas se comuniquen con los dispositivos en lengua de signos.
+  resumen_en: A system that lets deaf people communicate with devices using sign language.
+
+- titulo: La UAL y Michelin premian el talento ingenieril y abren la puerta a la era digital
+  medio: Onda Cero
+  fecha: "2026-03-30"
+  url: https://www.ondacero.es/emisoras/andalucia/almeria/noticias/ual-michelin-premian-talento-ingenieril-abren-puerta-era-digital_2026033069caca006b2f8835925c8dee.html
+  resumen: Los Premios Michelin ESI 2026 incorporan por primera vez la Ingeniería Informática y culminan con una demostración de innovación en movilidad autónoma.
+  resumen_en: The Michelin ESI 2026 Awards include Computer Engineering for the first time and close with a demonstration of innovation in autonomous mobility.
+
+- titulo: Estudiantes de la UAL ganan dos retos en el IndesIAhack2024 celebrado en Madrid
+  medio: UAL News
+  fecha: "2024-11-14"
+  url:  https://news.ual.es/ciencia/estudiantes-de-la-ual-ganan-dos-retos-en-el-indesiahack2024-celebrado-en-madrid/
+  foto: https://news.ual.es/wp-content/uploads/2024/11/FOTO-2-NOVIEMBRE-14-2024-INDESIAHACK-2024.jpg
+  resumen: La expedición a la capital, formada por dos equipos, participó en este evento que explora el potencial de la inteligencia artificial generativa en la resolución de problemas complejos relacionados con la industria. Ambos equipos obtuvieron un gran reconocimiento en sus respectivos retos.
+  resumen_en: The two UAL teams that travelled to Madrid took part in this event exploring the potential of generative AI to solve complex industrial problems. Both teams received strong recognition in their respective challenges.

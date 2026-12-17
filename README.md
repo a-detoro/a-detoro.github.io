@@ -10,8 +10,8 @@ vacíos. No hace falta tocar código para actualizar la web.
 1. Abre el archivo de [`data/`](data/) que corresponda (tabla de abajo).
 2. Copia un bloque existente (desde el `-` inicial) y cambia los valores.
    Cada archivo explica sus campos en los comentarios de la cabecera.
-3. `git commit` + `git push` a `main`. Vercel compila y publica solo en
-   1–2 minutos.
+3. `git commit` + `git push` a `main`. GitHub compila y publica solo en
+   1–2 minutos en https://a-detoro.github.io.
 
 | Quiero añadir…               | Archivo                     | Campos mínimos                                   |
 | ---------------------------- | --------------------------- | ------------------------------------------------ |
@@ -55,7 +55,7 @@ entrada y campo, por ejemplo:
    - campo "tipo": Invalid option: expected one of "premio"|"beca"
 ```
 
-En Vercel la versión publicada no se toca hasta que el error se corrige.
+Si hay un error, la versión publicada no se toca hasta que se corrige (lo verás en rojo en la pestaña *Actions* del repositorio).
 
 ### Fotos
 
@@ -86,6 +86,44 @@ falla y te lista las fotos que hay.
 - Los PDF sueltos en la raíz del proyecto están en `.gitignore` para no
   publicar documentación personal por error.
 
+## Idiomas (español / inglés)
+
+La web se publica en español en `/` y en inglés en `/en/`; el botón **EN / ES**
+de la barra superior cambia de una a otra manteniendo la sección.
+
+- **Contenido**: en cualquier YAML, añade junto a un campo su versión en
+  inglés con el sufijo `_en`. Si no existe, la versión inglesa usa el español.
+
+  ```yaml
+  - nombre: Beca de colaboración
+    nombre_en: Collaboration grant
+    entidad: Ministerio de Educación
+    entidad_en: Spanish Ministry of Education
+  ```
+
+  Sirve también para listas (`distinciones_en`) y textos largos (`bio_en`).
+  Los títulos de papers y los titulares de prensa se dejan como se publicaron.
+- **Textos fijos** (menú, títulos de sección, botones, meses...): están en
+  [`src/lib/i18n.ts`](src/lib/i18n.ts). También traduce solos los valores
+  habituales de campos libres, como `tipo: Prácticas` → "Lab sessions".
+
+## Menú
+
+El menú superior agrupa las secciones en cinco entradas: **Sobre mí**,
+**Investigación** (líneas, publicaciones, congresos, proyectos), **Trayectoria**
+(experiencia, formación, docencia), **Reconocimientos** (premios, prensa,
+galería) y **Contacto**. Las secciones vacías no aparecen, y un grupo con una
+sola sección se muestra como enlace directo. Los grupos se definen en
+`GRUPOS`, al principio de [`src/components/Pagina.astro`](src/components/Pagina.astro).
+
+## Tema claro / oscuro
+
+El botón del sol/luna cambia de tema y el navegador lo recuerda. Por defecto
+la web se abre en oscuro. Los colores de cada tema están en las variables del
+principio de [`src/styles/global.css`](src/styles/global.css): `:root` es el
+oscuro y `:root[data-theme='light']` el claro. Los fondos de la portada se
+invierten solos en el tema claro.
+
 ## Desarrollo local (opcional)
 
 Requiere Node.js 22.12 o superior.
@@ -101,18 +139,18 @@ npm run dev
 Abre <http://localhost:4321>. Al guardar un YAML la página se recarga sola.
 `npm run build` genera la web estática en `dist/`.
 
-## Despliegue (Vercel)
+## Publicación (GitHub Pages)
 
-Configuración única:
+La web está en **https://a-detoro.github.io**, servida por GitHub Pages desde
+el repositorio `a-detoro/a-detoro.github.io`. El flujo
+[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) la compila y
+publica en cada push a `main`. Para volver a publicar sin cambios (por ejemplo
+para refrescar las fotos de las noticias): pestaña *Actions* → *Publicar web* →
+*Run workflow*.
 
-1. Sube el repositorio a GitHub.
-2. En [vercel.com/new](https://vercel.com/new) importa el repositorio. Vercel
-   detecta Astro solo; no hay que cambiar nada.
-3. (Opcional) Añade tu dominio en *Settings → Domains* y escríbelo en
-   `url` de `data/sitio.yaml`.
-
-Desde ese momento cada push a `main` publica la web, y cada pull request
-genera una URL de previsualización para revisar cambios antes de publicarlos.
+**Dominio propio (opcional):** compra el dominio, añade en
+*Settings → Pages → Custom domain* y pon esa dirección en `url` de
+`data/sitio.yaml`.
 
 ## Estructura
 
@@ -120,7 +158,9 @@ genera una URL de previsualización para revisar cambios antes de publicarlos.
 data/                 contenido (lo único que hay que editar)
 fotos/                fotos que se usan en los YAML (se optimizan solas)
 public/               archivos estáticos: PDFs, imagen para redes
-src/lib/data.ts       lectura y validación de los YAML
-src/pages/index.astro plantilla de la página
+src/lib/data.ts             lectura y validación de los YAML (por idioma)
+src/lib/i18n.ts             textos fijos de la interfaz en español e inglés
+src/components/Pagina.astro plantilla de la página (común a los dos idiomas)
+src/pages/index.astro       portada en español · src/pages/en/ en inglés
 src/styles/global.css estilos (color de acento --accent y demás variables en :root)
 ```

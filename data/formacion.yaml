@@ -18,24 +18,43 @@
 #                p. ej. graduacion.jpg
 #  distinciones  (opcional) Lista de premios y becas obtenidos durante esa
 #                etapa. Aparecen como insignias dentro de la entrada.
+#
+#  Inglés: cualquier campo de texto admite su versión en inglés con el sufijo
+#  _en (p. ej. titulo_en). Si falta, la web en inglés usa el texto en español.
 # =============================================================================
 
 - titulo: Doctorado en Informática
+  titulo_en: PhD in Computer Science
   institucion: Universidad de Almería
+  institucion_en: University of Almería
+  inicio: "2026"
   fin: actualidad
+  descripcion: Programa de Doctorado en Informática de la Universidad de Almería. Directores de tesis, Pilar Martínez Ortigosa y Marcos Lupión Lorente.
+  descripcion_en: PhD Programme in Computer Science, University of Almería. Supervised by Pilar Martínez Ortigosa and Marcos Lupión Lorente.
 
 - titulo: Máster en Ingeniería Informática
+  titulo_en: Master's Degree in Computer Engineering
   institucion: Universidad de Almería
+  institucion_en: University of Almería
+  inicio: "2025"
+  fin: "2026"
   trabajo:
     tipo: TFM
     titulo: Sistema para la Generación de Datos Multiperspectiva basado en Síntesis de Movimiento y Ajuste Fino de Modelos de Difusión
+    titulo_en: Multi-view data generation system based on motion synthesis and fine-tuning of diffusion models
 
 - titulo: Grado en Ingeniería Informática
+  titulo_en: Bachelor's Degree in Computer Engineering
   institucion: Universidad de Almería
+  institucion_en: University of Almería
   fin: "2025"
   trabajo:
     tipo: TFG
     titulo: Sistema de Reconocimiento e Interpretación de Lengua de Signos mediante Inteligencia Artificial
+    titulo_en: Sign language recognition and interpretation system using artificial intelligence
   distinciones:
     - Reconocimiento al Mejor TFG en Ingeniería Informática (curso 2024/25)
-    - Reconocimiento al segundo mejor expediente del Grado en Ingeniería Informática
+    - Reconocimiento al segundo mejor expediente del Grado en Ingeniería Informática (Premios Michelin ESI 2026)
+  distinciones_en:
+    - Award for the best Bachelor's thesis in Computer Engineering (2024/25)
+    - Award for the second-best academic record in the Bachelor's Degree in Computer Engineering (Michelin ESI Awards 2026)

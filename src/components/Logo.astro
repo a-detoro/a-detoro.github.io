@@ -1,0 +1,48 @@
+---
+/**
+ * Logo de un proyecto, entero y sin recortar. Si hay versión para el tema
+ * oscuro, se muestra una u otra según el tema activo.
+ * Acepta un archivo de /fotos o una dirección https:// (se descarga y
+ * optimiza al compilar; si falla, no se muestra nada).
+ */
+import { getImage, inferRemoteSize } from 'astro:assets';
+import { buscarFoto } from '../lib/fotos';
+
+interface Props {
+  logo: string;
+  oscuro?: string;
+  alt: string;
+  origen: string;
+  class?: string;
+}
+const { logo, oscuro, alt, origen, class: className } = Astro.props;
+
+async function optimizar(nombre: string) {
+  try {
+    if (/^https?:\/\//i.test(nombre)) {
+      const { width, height } = await inferRemoteSize(nombre);
+      const w = Math.min(width, 720);
+      return await getImage({ src: nombre, width: w, height: Math.round((height * w) / width), format: 'webp', quality: 90 });
+    }
+    const img = buscarFoto(nombre, origen);
+    return await getImage({ src: img, width: Math.min(img.width, 720), format: 'webp', quality: 90 });
+  } catch (e) {
+    console.warn(`[logo] ${origen}: no se pudo procesar ${nombre}: ${(e as Error).message}`);
+    return undefined;
+  }
+}
+const claro = await optimizar(logo);
+const noche = oscuro ? await optimizar(oscuro) : undefined;
+---
+{
+  (claro || noche) && (
+    <div class:list={['logo-panel', className]}>
+      {claro && (
+        <img {...claro.attributes} class:list={['logo-panel__img', { 'solo-claro': noche }]} src={claro.src} alt={alt} />
+      )}
+      {noche && (
+        <img {...noche.attributes} class:list={['logo-panel__img', { 'solo-oscuro': claro }]} src={noche.src} alt={claro ? '' : alt} />
+      )}
+    </div>
+  )
+}

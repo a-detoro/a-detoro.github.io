@@ -1,0 +1,17 @@
+---
+/** Página para direcciones que no existen (en los dos idiomas). */
+import Base from '../layouts/Base.astro';
+---
+<Base menu={[]} lang="es">
+  <section class="section notfound">
+    <div class="container">
+      <p class="eyebrow">Error 404</p>
+      <h1>Página no encontrada</h1>
+      <p class="muted">La dirección no existe o ha cambiado. · <span lang="en">This page doesn't exist or has moved.</span></p>
+      <div class="hero__actions">
+        <a class="btn btn--primary" href="/">Ir al inicio</a>
+        <a class="btn btn--ghost" href="/en/" lang="en">Go to the English site</a>
+      </div>
+    </div>
+  </section>
+</Base>

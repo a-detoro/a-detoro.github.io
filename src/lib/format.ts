@@ -1,23 +1,23 @@
-const MESES = ['ene.', 'feb.', 'mar.', 'abr.', 'may.', 'jun.', 'jul.', 'ago.', 'sept.', 'oct.', 'nov.', 'dic.'];
+import { t, type Idioma } from './i18n';
 
 /** "2025" → "2025" · "2025-11" → "nov. 2025" · "2025-11-26" → "26 nov. 2025" · "actualidad" → "Actualidad" */
-export function formatFecha(v?: string): string {
+export function formatFecha(v?: string, lang: Idioma = 'es'): string {
   if (!v) return '';
-  if (/^actual/i.test(v)) return 'Actualidad';
+  if (/^actual/i.test(v)) return t(lang).actualidad;
   const m = v.match(/^(\d{4})-(\d{1,2})(?:-(\d{1,2}))?$/);
   if (!m) return v;
-  const mes = MESES[Number(m[2]) - 1];
+  const mes = t(lang).meses[Number(m[2]) - 1];
   if (!mes) return v;
   return m[3] ? `${Number(m[3])} ${mes} ${m[1]}` : `${mes} ${m[1]}`;
 }
 
 /** Periodo "inicio – fin"; si solo hay una de las dos fechas devuelve esa. */
-export function formatPeriodo(inicio?: string, fin?: string): string {
-  const a = formatFecha(inicio);
-  const b = formatFecha(fin);
+export function formatPeriodo(inicio?: string, fin?: string, lang: Idioma = 'es'): string {
+  const a = formatFecha(inicio, lang);
+  const b = formatFecha(fin, lang);
   if (a && b && a === b) return a;
   if (a && b) return `${a} – ${b}`;
-  if (a) return `Desde ${a}`;
+  if (a) return `${t(lang).desde} ${a}`;
   return b;
 }
 

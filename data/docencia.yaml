@@ -10,12 +10,44 @@
 #  horas        (opcional) Horas impartidas (número).
 #  tipo         (opcional) Teoría | Prácticas | Teoría y prácticas | Tutorización
 #  url          (opcional) Enlace a la guía docente.
+#
+#  Inglés: cualquier campo de texto admite su versión en inglés con el sufijo
+#  _en (p. ej. titulo_en). Si falta, la web en inglés usa el texto en español.
 # =============================================================================
 
-[]
+
 
 # Ejemplo (borra el [] de arriba, quita los # y rellena):
 # - asignatura: Nombre de la asignatura
+#   titulacion: Grado en Ingeniería Informática
+#   curso: "2025/26"
+#   horas: 30
+#   tipo: Prácticas
+
+- asignatura: Estructura y Tecnología de Computadores
+  asignatura_en: Computer Structure and Technology
+  titulacion: Grado en Ingeniería Informática
+  titulacion_en: Bachelor's Degree in Computer Engineering
+  curso: "2026/27"
+  horas: 30
+  tipo: Prácticas
+
+- asignatura: Estructura y Tecnología de Computadores
+  asignatura_en: Computer Structure and Technology
+  titulacion: Grado en Inteligencia Artificial y Ciberseguridad
+  titulacion_en: Bachelor's Degree in Artificial Intelligence and Cybersecurity
+  curso: "2026/27"
+  horas: 30
+  tipo: Prácticas
+
+- asignatura: Tecnologías Digitales. usos, oportunidades y riesgos
+  asignatura_en: "Digital Technologies: uses, opportunities and risks"
+  titulacion: Universidad de Mayores de Almería
+  titulacion_en: University of Almería Senior Programme
+  curso: "2026/27"
+  horas: 12
+  tipo: Teoría y prácticas
+
 #   titulacion: Grado en Ingeniería Informática
 #   curso: "2025/26"
 #   horas: 30

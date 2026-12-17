@@ -15,6 +15,7 @@ import {
   siX,
   siBluesky,
   siYoutube,
+  siInstagram,
 } from 'simple-icons';
 
 type Icono = { kind: 'stroke' | 'fill'; body: string };
@@ -32,11 +33,14 @@ export const ICONOS: Record<string, Icono> = {
   externo: s('<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>'),
   enlace: s('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'),
   abajo: s('<path d="M12 5v14M6 13l6 6 6-6"/>'),
+  chevron: s('<path d="M6 9l6 6 6-6"/>'),
   arriba: s('<path d="M12 19V5M6 11l6-6 6 6"/>'),
   menu: s('<path d="M4 7h16M4 12h16M4 17h16"/>'),
   cerrar: s('<path d="M6 6l12 12M18 6L6 18"/>'),
   punto: s('<path d="M9 6l6 6-6 6"/>'),
   izquierda: s('<path d="M15 6l-6 6 6 6"/>'),
+  sol: s('<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>'),
+  luna: s('<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>'),
 
   /* Perfiles y redes */
   google_scholar: f(siGooglescholar.path),
@@ -50,6 +54,7 @@ export const ICONOS: Record<string, Icono> = {
   x: f(siX.path),
   bluesky: f(siBluesky.path),
   youtube: f(siYoutube.path),
+  instagram: f(siInstagram.path),
   linkedin: s('<rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V17M8 7.5v.01M12 17v-6.5M12 13.5a2.5 2.5 0 0 1 5 0V17"/>'),
   institucional: s('<path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-5h6v5M9 11h.01M15 11h.01"/>'),
   web: s('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>'),
@@ -69,5 +74,6 @@ export const NOMBRES_RED: Record<string, string> = {
   x: 'X',
   bluesky: 'Bluesky',
   youtube: 'YouTube',
+  instagram: 'Instagram',
   web: 'Web',
 };
